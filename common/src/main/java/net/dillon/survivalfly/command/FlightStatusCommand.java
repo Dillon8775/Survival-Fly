@@ -1,7 +1,7 @@
 package net.dillon.survivalfly.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.dillon.dillonlib.task.CommonTasks;
+import net.dillon.dillonlib.widespread.DillonsCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -57,7 +57,7 @@ public class FlightStatusCommand {
      */
     private static int execute(CommandSourceStack source, ServerPlayer target, boolean otherPlayers) {
         if (!FlightCommand.hasPermission(source, otherPlayers)) {
-            return CommonTasks.sendNoPermissionMessage(source);
+            return DillonsCommands.sendNoPermissionMessage(source);
         }
 
         if (target.gameMode.getGameModeForPlayer().isCreative() || target.gameMode.getGameModeForPlayer() == GameType.SPECTATOR) {

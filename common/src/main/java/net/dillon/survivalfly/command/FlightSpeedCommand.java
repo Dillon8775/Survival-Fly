@@ -1,7 +1,7 @@
 package net.dillon.survivalfly.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.dillon.dillonlib.task.CommonTasks;
+import net.dillon.dillonlib.widespread.DillonsCommands;
 import net.dillon.survivalfly.permission.PermissionUtil;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -33,7 +33,7 @@ public class FlightSpeedCommand {
      */
     private static int tellSpeed(CommandSourceStack source, ServerPlayer player, float speed, boolean otherPlayers) {
         if (!hasPermission(source, otherPlayers)) {
-            return CommonTasks.sendNoPermissionMessage(source);
+            return DillonsCommands.sendNoPermissionMessage(source);
         }
 
         if (source.getEntity() == player) {
@@ -88,7 +88,7 @@ public class FlightSpeedCommand {
      */
     private static int execute(CommandSourceStack source, Collection<ServerPlayer> targets, float speed, boolean otherPlayers) {
         if (!hasPermission(source, otherPlayers)) {
-            return CommonTasks.sendNoPermissionMessage(source);
+            return DillonsCommands.sendNoPermissionMessage(source);
         }
 
         int i = 0;
@@ -127,7 +127,7 @@ public class FlightSpeedCommand {
                                         .executes(context -> {
                                                     CommandSourceStack source = context.getSource();
                                                     if (!PermissionUtil.hasAdminPermissionsOrCommandSource(source)) {
-                                                        return CommonTasks.sendNoPermissionMessage(source);
+                                                        return DillonsCommands.sendNoPermissionMessage(source);
                                                     }
 
                                                     updateCommon(common -> {

@@ -1,7 +1,7 @@
 package net.dillon.survivalfly.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.dillon.dillonlib.task.CommonTasks;
+import net.dillon.dillonlib.widespread.DillonsCommands;
 import net.dillon.survivalfly.permission.Nodes;
 import net.dillon.survivalfly.permission.PermissionUtil;
 import net.dillon.survivalfly.util.PlayerAbilitiesExtensionImpl;
@@ -65,7 +65,7 @@ public class FlightCommand {
      */
     public static int execute(CommandSourceStack source, Collection<ServerPlayer> targets, boolean value, boolean otherPlayers) {
         if (!hasPermission(source, otherPlayers)) {
-            return CommonTasks.sendNoPermissionMessage(source);
+            return DillonsCommands.sendNoPermissionMessage(source);
         }
 
         int i = 0;
@@ -101,7 +101,7 @@ public class FlightCommand {
      */
     private static int executeToggle(CommandSourceStack source, Collection<ServerPlayer> targets) {
         if (!hasPermission(source, true)) {
-            return CommonTasks.sendNoPermissionMessage(source);
+            return DillonsCommands.sendNoPermissionMessage(source);
         }
 
         int i = 0;

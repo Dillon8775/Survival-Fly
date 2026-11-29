@@ -4,19 +4,18 @@ import net.blay09.mods.balm.Balm;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.client.component.BasicImageButtonBuilder;
+import net.dillon.dillonlib.client.component.BasicSpriteIconButtonBuilder;
 import net.dillon.dillonlib.client.component.DoneButtonBuilder;
 import net.dillon.dillonlib.client.component.GridBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.client.util.KeybindScrollHelper;
+import net.dillon.dillonlib.widespread.DillonsSprites;
 import net.dillon.dillonlib.widespread.DillonsWidgets;
 import net.dillon.survivalfly.client.config.ConfigurationScreen;
 import net.dillon.survivalfly.client.keybind.ModKeyMappings;
 import net.dillon.survivalfly.packet.serverbound.RequestServerOptionsC2SPacket;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
@@ -75,6 +74,13 @@ public class MainMenuScreen extends DillonLibScreen {
                 .tooltip(Component.translatable("survivalfly.disclaimer"))
                 .build();
 
+        SpriteIconButton reportABug = BasicSpriteIconButtonBuilder.builder(
+                DillonsSprites.BUG,
+                button -> openLink(this, "https://github.com/Dillon8775/Survival-Fly/issues")
+        ).tooltip(
+                Component.translatable("survivalfly.report_bugs")
+        ).build();
+
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(8)
                 .setColumnSpacing(8);
@@ -100,6 +106,7 @@ public class MainMenuScreen extends DillonLibScreen {
         LinearLayout row = createRow();
         row.addChild(debugHuds);
         row.addChild(disclaimer);
+        row.addChild(reportABug);
         builder.fillRowAndCenter(row);
 
         builder.fillRow(
