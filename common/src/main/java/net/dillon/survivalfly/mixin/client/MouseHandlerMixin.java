@@ -7,6 +7,7 @@ import net.dillon.survivalfly.client.keybind.ModKeyMappings;
 import net.dillon.survivalfly.packet.serverbound.UpdateFlightSpeedC2SPacket;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.level.GameType;
 import org.joml.Vector2i;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,7 +16,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.survivalfly.helper.ModHelper.modEnabled;
+import static net.dillon.survivalfly.helper.ModHelper.sendUpdateFlightMessage;
 
 @Dill(env = DillEnv.CLIENT)
 @Mixin(MouseHandler.class)
@@ -48,11 +51,19 @@ public class MouseHandlerMixin {
      */
     @Inject(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Abilities;setFlyingSpeed(F)V", shift = At.Shift.BEFORE), locals = LocalCapture.CAPTURE_FAILEXCEPTION, cancellable = true)
     private void updateFlightSpeed(long handle, double xoffset, double yoffset, CallbackInfo ci, boolean discreteScroll, double scrollSensitivity, double scaledXOffset, double scaledYOffset, Vector2i wheelXY, int wheel, float speed) {
-        if (!modEnabled()) {
+        LocalPlayer player = getLocalPlayer();
+        if (player == null || !modEnabled()) {
             return;
         }
 
-        Balm.networking().sendToServer(new UpdateFlightSpeedC2SPacket(speed, false));
-        ci.cancel();
+        // Always allow spectator
+        if (player.gameMode() == GameType.SPECTATOR) {
+            sendUpdateFlightMessage(player, false);
+        }
+        // Otherwise send packet
+        else {
+            Balm.networking().sendToServer(new UpdateFlightSpeedC2SPacket(speed, false));
+            ci.cancel();
+        }
     }
 }

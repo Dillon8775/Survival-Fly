@@ -11,6 +11,7 @@
 - Added a keybind to open the mod's main menu (Tab + S).
 - Fixed issue where some events are not registered on fabric.
 - Fixed issue where resetting flight speed does not display correct text.
+- Fixed issue where changing flight speed in spectator mode is not allowed on servers that don't have the mod installed.
 - Flight debug entry is now simplified.
 - Removed the Toggle Flight keybind.
 - Removed flight speed node.

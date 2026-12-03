@@ -3,7 +3,6 @@ package net.dillon.survivalfly.packet;
 import net.blay09.mods.balm.Balm;
 import net.dillon.survivalfly.command.FlightCommand;
 import net.dillon.survivalfly.helper.ModConstants;
-import net.dillon.survivalfly.helper.ModHelper;
 import net.dillon.survivalfly.option.ModCommonOptions;
 import net.dillon.survivalfly.packet.clientbound.ReceiveServerOptionsS2CPacket;
 import net.dillon.survivalfly.packet.serverbound.RequestServerOptionsC2SPacket;
@@ -12,16 +11,15 @@ import net.dillon.survivalfly.packet.serverbound.UpdateFlightSpeedC2SPacket;
 import net.dillon.survivalfly.packet.serverbound.UpdateServerOptionsC2SPacket;
 import net.dillon.survivalfly.permission.Nodes;
 import net.dillon.survivalfly.permission.PermissionUtil;
-import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
 import static net.dillon.survivalfly.helper.ModHelper.modEnabled;
+import static net.dillon.survivalfly.helper.ModHelper.sendUpdateFlightMessage;
 import static net.dillon.survivalfly.option.OptionInstances.common;
 
 /**
@@ -56,10 +54,7 @@ public class ServerPacketHandlers {
             serverPlayer.getAbilities().setFlyingSpeed(speed);
             serverPlayer.onUpdateAbilities();
 
-            Component message = payload.reset()
-                    ? Component.translatable("survivalfly.reset_flight_speed")
-                    : Component.translatable("survivalfly.current_flight_speed", ModHelper.flyingSpeedAsDecimalString(player));
-            serverPlayer.sendOverlayMessage(message.copy().withStyle(ChatFormatting.GREEN));
+            sendUpdateFlightMessage(serverPlayer, payload.reset());
         }
     }
 

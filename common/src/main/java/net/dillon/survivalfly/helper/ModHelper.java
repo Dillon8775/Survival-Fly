@@ -3,6 +3,7 @@ package net.dillon.survivalfly.helper;
 import com.mojang.brigadier.context.CommandContext;
 import net.dillon.survivalfly.util.ModTexts;
 import net.dillon.survivalfly.util.PlayerAbilitiesExtensionImpl;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -76,6 +77,16 @@ public class ModHelper {
             ((PlayerAbilitiesExtensionImpl) player).setWantToFlyAgain(true);
         }
         ((PlayerAbilitiesExtensionImpl) player).setDamageTicks(DEFAULT_DAMAGE_TIME_TICKS);
+    }
+
+    /**
+     * Sends the update flight speed message to the player.
+     */
+    public static void sendUpdateFlightMessage(Player player, boolean reset) {
+        Component message = reset
+                ? Component.translatable("survivalfly.reset_flight_speed")
+                : Component.translatable("survivalfly.current_flight_speed", ModHelper.flyingSpeedAsDecimalString(player));
+        player.sendOverlayMessage(message.copy().withStyle(ChatFormatting.GREEN));
     }
 
     /**
