@@ -1,194 +1,231 @@
 <img alt = "Survival Fly Logo" src="https://cdn.modrinth.com/data/cached_images/e2b9551da9335534161ce8effafb9c68e8e12630_0.webp">
 
----
+<hr>
 
 <div align="center">
     <h1>Adds a <i>/flight</i> command for survival players!</h1>
     <a href="https://fabricmc.net/" target="_blank">
-        <img alt = "Available for Fabric" width = 180 src="https://img.shields.io/badge/Available%20for-Fabric-dbd0b4?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAcBAMAAACNPbLgAAABhGlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TpX5UHMwgIpihOtlFRRxLFYtgobQVWnUwufQLmjQkKS6OgmvBwY/FqoOLs64OroIg+AHi6uKk6CIl/i8ptIj14Lgf7+497t4BQr3MNKsrAmi6bSZjUSmTXZUCr+iHiADG0Cszy4inFtPoOL7u4ePrXZhndT735xhQcxYDfBJxhBmmTbxBPLtpG5z3iUVWlFXic+JJky5I/Mh1xeM3zgWXBZ4pmunkPLFILBXaWGljVjQ14hnikKrplC9kPFY5b3HWylXWvCd/YTCnr6S4TnMUMSwhjgQkKKiihDJshGnVSbGQpP1oB/+I60+QSyFXCYwcC6hAg+z6wf/gd7dWfnrKSwpGge4Xx/kYBwK7QKPmON/HjtM4AfzPwJXe8lfqwNwn6bWWFjoCBreBi+uWpuwBlzvA8JMhm7Ir+WkK+TzwfkbflAWGboG+Na+35j5OH4A0dbV8AxwcAhMFyl7v8O6e9t7+PdPs7wd+dXKrd9SjeQAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+cLFAcgIbOcUjoAAAAbUExURQAAAB0tQTg0KoB6bZqSfq6mlLyynMa8pdvQtJRJT6UAAAABdFJOUwBA5thmAAAAAWJLR0QB/wIt3gAAAF5JREFUGNN10FENwCAMhOFqOQuzMAtYOAtYqGw6mkEvhL59yR9Ca5YDqyOC465eKYqQm6LoCkVwnwQOBYKdeA5l51zhFtrsnPmg6m3Z2akk15dFH1lWFQVxlUFv+2sAJlA9O7NwQRQAAAAASUVORK5CYII=">
+        <img alt = "Available for Fabric" width = 180 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/available-for-fabric.svg">
     </a>
     <a href="https://neoforged.net/" target="_blank">
-        <img alt = "Available for NeoForged" width = 210 src="https://img.shields.io/badge/Available%20for-NeoForged-F16436?style=flat&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAsSAAALEgHS3X78AAADgklEQVR42u2dPWhTYRSGk2qlZKia%2BBMNFuJQERehuFiogoNSJ7tIi4MKFkELInapVYOIS8SlCqKoiwji5OhStLQOlUz%2BYUFrC2li7I26hGCwEbXrOTec5OKN93nWw%2F363S8PJ7w9yU0oBAAAASWsFdPXb1Q5ouZn%2BOxp8XVu4XiCDQIgACAAIAAgAASQlVrU6%2B07aFp0bTTqq5v8WiwG%2FXWu0gEAAQABAAEAAQABYDkGWuPc5PiEWIttXCfWIpGIebP3L4%2Barjt28YpYK5VKYu3Rtaumv3f43IgnL5bzedF05nQAQABAAEAAQABAAKgxBr5781asbUl2mKKVVnOLXts6EmLt%2FXzWdADWWKrtRbuHeiKiNerRAQABAAEAAQABAAGgxhgY3xQXa%2Flc3hSt3CZ6WrwaOHlKrF0akePVhwuDttNp3WDay8NbN00RsZ6YqE0K6QCAAIAAgACAAIAAgABQy%2F8BtKyvoY18eyoF9dqJebn2aXrBtG4i9tN0Hz1OwbQXbTTtdv9WtFHx3Mc5OgAgACAAIAAgACAA1BID%2FwX97TmxVh4%2FL9a6OitibXW8zbSXeL4sR2RlL%2F3t8ppZZ4Un58Y4GBAAEAAQABAAEAB8GgPdJnPxWKUpDs6rfS7RAQABAAEAAQABAAGg%2BWJgy%2B0hc3zampoSa8XsrFj7dueIaa%2FflYmfxpoTD8RaNJGUL0x1q%2BvmlbNbGhyjAwACAAIAAgACAAJAvTGwkFts%2BKJaXNFizp8YqNT2HDoq1p70Nj7qhYx7eTX9XL5%2Fp1Vdt%2B3MXdN%2BHKWmvcZ0AN4CAAEAAQABAAEgcDHQeqH2XbQf9%2BQfatS%2Bw%2FcbbeLnfMkpV643Ry8JbXKp7UW7B7dpaEZ5rO2q46N0AEAAQABAAEAAQACok%2FDwcKoqFQ%2F07TfFQA0tIv6NieX%2F%2BsAzM%2FrjaryIei%2BnMnQAQABAAEAAQABAAFjGd08KtU7udo89E2ubk52mNRdmZ8Tai6G9dABAAEAAQABAAEAAQADg%2FwAuuI07sy7jYguvJ582fE3rL394Me6lAwACAAIAAgACAAJAg2Kg9slf7ZOmu7q7PIuJEo8H9vkqznqBF2dOB%2BAtABAAEAAQABAAiIE1smPndl%2FdiN%2BmbF7gxZnTAXgLAAQABAAEAASAoBHWitrzg6B5SKdTYToAIAAgACAAIAAgAAAAAECQ%2BQUUBtshXi5agwAAAABJRU5ErkJggg%3D%3D">
+        <img alt = "Available for NeoForged" width = 200 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/available-for-neoforge.svg">
     </a>
     <a href="https://files.minecraftforge.net/net/minecraftforge/forge/" target="_blank">
-        <img alt = "Available for Forge 1.20.1" width = 210 src="https://img.shields.io/badge/Available%20for-Forge%201.20.1-1d2d41?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABvFBMVEUdLUEcLEEcLEAbK0AaKj4lNUguPVAuPU8vPVAnNkkoN0o5R1g3RVc0QlQ5R1lPXGuCi5ba3ODY2t7W2d3U19vS1trR1NjQ09jQ09fP09fP0tfS1dnT1tqBipUbKz8bLEA4Rlivtbzk5uji5Ofi5OadpK3d4OOxt77////8/Pz09fbq7O7h4+bX2t3N0dXDyM27wMa0ucChqLB9hpJkb3xDUGE7SVqyt775+fq/w8nw8fLKzdL+/v7v8PKqsLhaZnQpOUsZKj6HkJrs7u/4+fno6evX2d1hbHohMUVXY3LFyc77/Pz5+vr9/f5HVGQaKj8tO052gIy9wcfa3eDo6uz19vb29/hmcX4ZKT4jMkYwP1E9S1xZZXTO0dYqOUwXJzxoc4C5vsQgMERqdIIxQFIZKT01Q1VncX+pr7dQXWz7+/zb3uHz9PXb3eD3+PjV2NtVYXA6SFrV2Nz6+vqfpq+8wcfP0taTm6Tx8vM2RVZYZHP3+Pnn6Ot8hZGwtr2Kkp1yfIlweoeEjZivtLuAiZT19vdTX25HVGW6vsXBxcqrsblFUmMkM0chMESco6zBxsu4vcNEUWIeLkIiMkV8HzjGAAAAAWJLR0QovbC1sgAAAAd0SU1FB+AJFRIdHqqGUp8AAAE3SURBVBgZ7cGxS1RxAMDx7/d3j3fvhEDhdDFeBIJQECgGxtHgENVQS0O74Oq/4B/Q1tLWFI2hRksctDQaQbjJDR04mC/KGg6i3svf455df4N+PlyoyQTlfyVIkFplBBWN4AgSMiVyEpYtR1MOSa4YQXUyo+IE/AASVvxRAdPqV2rdYlZ9f3swBCEvVj2E7pfcUUEt135ZEgmE8r4OWPg+c0DtuPfzHWMJUJLqNT8uS+2G7tJIiHbCgynLtukvTrV9wRlpBOfXPB4At3zOmUCj/CMtor2wEWgE/rmb7Qy6wO8kWachjfzqp16ufaZv2r/jqyG1hLHWI48W9TXdouPD7W/rLz8TJYzZkY4+Nnp2adNDai3GLvfaS1mWbc0V+9eP7q2k6f4JkTSeypu3VcWp8CSl2uQ8+QuWsUtIT20mIQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxNi0wOS0yMVQxODoyOTozMCswMjowMOts9rwAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTYtMDktMjFUMTg6Mjk6MzArMDI6MDCaMU4AAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==">
+        <img alt = "Available for Forge 1.20.1" width = 220 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/available-for-forge-1-20-1.svg">
     </a>
     <br><br>
-    <img alt = "Latest Version" width = 300 src="https://img.shields.io/badge/MC-Latest_Version-313E51?style=for-the-badge&logo=anycubic&labelColor=555555">
+        <img alt = "Latest Version" width = 500 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/minecraft-latest-version.svg">
     <br><br>
-    <img alt = "Client-side, server optional" width = 400 src="https://img.shields.io/badge/Side-Server_(Client_Optional)-05A358?style=for-the-badge&logo=serverfault">
+        <img alt = "Server-side, client optional" width = 400 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/side-server-client-optional.svg">
     <br><br>
     <a href="https://modrinth.com/mod/dillon-lib/versions" target="_blank">
-      <img alt = "Requires DillonLib" width=350 src="https://img.shields.io/badge/Requires-DillonLib-3F0F07?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAPJ2AQDoAwAA8nYBAOgDAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACDfy8cctDT3wAACGNJREFUSEs9VkmsZVUVXXuf273333%2B%2FeeWv%2BtXRlJRVwqcQyhhsgESwiWhQg4gJRKMxjhho1ISJI%2BNAR8YQh44UEhMTjQpEjcbYEBtABKHoqqiGqvr129fc%2B%2B45ey8HD52t7JPs7LPW2itbHj3W0RAU6ghukQIBRISkCEgAAOgUp6vQHSLi0dhOs%2Fk5AAIFBEyqAYCTQhcVd4hARRQSzI3eQqAC0kHD7Al0t5TM3AlJoZOqnnf72dGryveftKI0M3M6nQgEnC5CKDADpBJwS28NCgIUAUQB0h0QShiFzrp239Rue%2Bxo%2B%2FZDzbFr8c6r7boDsSxSMgJBlYADhAAA1EUgChF59HhXJABCuggAklARkoQYgZD9Zcf%2BemHcnc%2FGUxf3Uesj4BrggVtWws5O0CwDIVTNAYKzsURgQigFVHE4YYST4lBzEGqEuUFAoOpmVacsM%2B31isVOvlrk5XI5aSJFAJ%2F92swBgQQBFASVM6JnVEAzczjfoskh7gThTg2h2yvHzZRBTCUSrWA69RQToIZg0EQ4aKSTDnDWh6IOdcJIc1KUKhA44HSqUNSdCh9OLbk4UOZBy5CMrdGQGUGSNIIUOmj0BBjgRKKr83%2FiiJIkYA53d9KhBqUgiGxuN9Pa6nG6st1UnbzTy1tnS5g7RVwUgHGmnJIwgqKimbbJnIzm0Rgd02SRMIhBk3sEk6iEMNfPy7kwNTQNd3aapvHaJVFMNFJaY6Q44YS7G2FEdI%2Fu4b2L%2Bdg5pkwcY0ftmIGRcUyMEiaOK0lPjz10slSQKq2RRoL7u5nQJua1s2E2oY4Sh%2B5jw8QwTj4m5fNvK0gndLawICAC0CEG0AmRzSbec8OnX5lc%2Fnnxp05TVYPenj2F%2FO5yIczAgNnyQwA4JFMFQAICMBwstDZMnDVRU2qX2jlxTFwmhtqlhoei%2F97l4y9cutzeWOSdYuvsDmLSS%2B0U2kImxtowpUxMakhNmaS3uk0c4ao8ONBSHEhEAgwSiZbqFANaT4N8b4n8j5unphe3t04P643U3bBAuIiTFEkUIyJJFXMxFRNNhkjRlpwaExEhraN1NEQk3D0CBg4jjiwd7s8vPjVaz6k%2BcUYgU6gYmWb%2BBtLMKUQCk3s0nykVDubqgBMUECDg5AzbW9niq9nimeGVlybr1nqiUFCWmjucEBUXTQ5R6S8vNc2UACHuNApV1AUugiDuMMAgVE0OIwxo3ReqPXuqxTdGm7nIrN6pAkXcSTI6EoUikbK6skdDiDMCBAYko7qoi1hyBwm400nILLVotOXO0uLiYMOnAViayxa6mgVk4h7gAggchArAfz1%2Fqk1GoTsAuCoU4UAZ%2Fm8qJyDCWZKIQAQURr6xfem15sqgX81XWkcGWhFAg0PoEAgIERDKGZJZ9AtE1NzMaJDoYpQEmYxjPUkOMWciD86viGoWdJ7hzMXJxu60KIuG2dQBkaaOlyft5qQdjWNqIlXpdDIR5kzOcGi%2BUBURZmVGcWnj2oNfzgeDyalToZflIRwsVrbSpDPB1UeOrt33ibQ75M76ZgScnSaufvAjt977mes%2BcMe%2B62%2FYuvhaszHKe4UGaqZZEYoqCzeuLnQ6ZadThVw6hepWfPCHP%2Br2F878%2Bhe9fb2jnWsXsvnT9XlpdpbuvOP%2Bb3%2FrzL%2BfP%2Fu35waDuUG%2FjNvNZ7%2F3gw989O7DR46svf%2F2m%2B6%2B79zrr7RnX%2B4szFVVWVXFfK%2FUwdJCFoIGbWMKWeZAf66sOsWbwGY7XfDufFkNpWkAAVQ1hmwdoNtwXJ8Dlpf6m6%2B%2F%2BPDJGx556CvV%2FMJtn3uwHaNuU1GUAHaHIx03rQQtirwqq53R5AqQkret5YBaua83OD28xNxqIKmsaieE%2FAqwVSeqRoDuyf3fwKu%2FfTKHuXsOlGWxtTPaGk6yotQ2Rqdv7gyT04kCIKlZ2AU6qaDzso3yrNoECpF50YIogKnRHBtAEFx19Ngjj%2F3sO0897TH%2B6vvfnQY41RV5nldFqU20cRPzvIBop%2Bq0QKcMeZBLACL%2FsXnqfFqf1MmB1tzcS5UuMGp9WCcARRCxOBqONtcvLy%2F17334W2MDyblu192Gk4lmWXb%2BzNZrpzfOvrHx5vndBLTTNqW0CmzZ6BW7GC1REABzmsOBbWDqbI0AVPXc669940sPfOHuD%2F%2Fx8V%2FefteHVm%2B99Znz2xcu7KyvN824yV5%2F%2BdKdH7%2F1mkE53N2Vsv%2FIT37fq4oqz84BcdzIGBNgKYcA3SLLM23MARxYqHZHDYC5ImPMZkdVvz%2FP2O7u7n71%2FttCasy5lbLw9W8%2BdP1KsZzH%2BSpvPawee1cqujvD4dqNa2u33f6OEyfed%2FPa4r7VZ196%2Bfqbb3rPHXc98fiT%2F3nu2ZVuCPOLX7z%2FPi%2Bqze2tvav7bnnfHXsPHrrwwnNZrNcOdG%2B5ZuHgns7Rw3vDPXd%2F%2FE%2B%2FeeKFUy9evLI%2B7h46%2Be6T7e52O6lzsJtlq0u9Y9cdef6F%2Fzzz8qtVWSXJ%2FvnnPwzPnhXRM1vD%2Bz71yXo42t3YPLiy55pB39bPD7c29%2B4%2F9Oa5C6G%2BmMznulV44K6Tg4XqHe%2B8fv%2FR9xxbO5GX3ZQkUKs86%2Baaq0xj%2BuljP8Y0njp77jq9dNO1q088%2FdKgk29P09rx40cOHw7mc0Ve5aE315vv9fbtWVwerGjRHwwWFpeW5GsfOwFIRD7NlvIsDKfJkqmowqfJSOxub51%2B7l9lr6KlEzevKdPf%2Fv581akILxZWjh0%2F7jHlIbhqFkKnzPIyh3M8HC%2BEXWGUj1y9qCG0Me1b7hn0mWfO7j%2BQe4qQ%2FMql2FtAr98JRW9cN3leFMppU5fdLijJ3D2lejfPsywLZLJohw8dPn95840zo%2F37Q2zDeBj%2FC7SgqNodsnJxAAAAAElFTkSuQmCC">
+      <img alt = "Requires DillonLib" width=350 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/requires-dillonlib.svg">
     </a>
     <br><br>
     <a href="https://modrinth.com/mod/balm/versions" target="_blank">
-      <img alt = "Requires Balm" width="260" src="https://img.shields.io/badge/Requires-Balm-598CC2?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACgAAAAsCAYAAAAXb%2Fp7AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAPJ2AQDoAwAA8nYBAOgDAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACDfy8cctDT3wAADNtJREFUWEetmHmMXdV9xz%2FnnLu8%2Fc2bGc94xhs23nBtymabJYGkyGZtVBQMyJSEBMrWFgmJlpKy2P2DgFAbVbQNoKZLUkMUiqtQJdA2EWmTVg2kalhCEgwBTA2e8czYM%2FPeu%2Ffce885%2FeO%2BWfyM46X9SlfnztN953zu9%2Ff9naM3gv8n%2FcF%2FfKr47sRb65FSndLY8JOHz3t6uvuZk5Ho%2FuBE5ZwT257ZsH3aHrgnFZMbpAoI%2FYE9tcLiP7lw1WVfuX3FPWn3d05E%2FyfA7bsuuHAqO7AzcuOfyFQTvBSpAqRs4Ht9lILBlxvFJTu%2B8sm%2F%2BXb3d49XJwX4%2Ba9duXIi3v9A245fn4qmxE9wXn5JFaBUAyV7ULJB4PVRDgf%2FoVFctPPPLtjxSvdcx9IJAd616%2BbG%2Bwd%2FcVfLTtyZiOm6Uxr8FOdpnK9xqgMoG7OQnuxBqQah3x9XwsEnBspLHnno7N%2F8sHvuo%2Bm4AJ975evq6e9%2B%2FcammfiCZnqFVRrnaXLn8nvnJTi%2FAyhyQK%2FjopI9KNWDp3oJ%2Ff79dW%2FBI%2Bu9lY%2Ffcu7GuHutbh0T8L4vXLHlfRXvGPWz8zMvBk%2Fj%2FASnNHhJ7pyncX6KUW2chIK3aM69WcC5MTQ91A%2FVXu1vN3bed%2BPFu7vXnK%2BjAn711q3r9tnmgx%2F66TUjFY9DZS8H8%2BZcywETnBcxIaZoFGBBYSNv6pcZCFYTyIFOFg8HDNI6pfESlfEqPVO15%2FvTxo5bdm54qZuBjwJ86botA%2Fva43d%2FKOPfHimJ0lgtZKxW4FBFzTZCDpe71pZ7mVZw9eK7ufb0z9FTavDPe17gqf95mBhH3VtzWNMo1dMBLFM6UKI0VqZ2sJbWW7W%2FGgx6vvipJwffm88zC5jd8fngzVd%2B9Fv7s6l7R0K76EAtZKwWMl4LOVALmZwHiK9J1RiTYpSze69j22m3cdayjZQKIZnNMKni7fG3%2BdbeZ%2Fl%2B6wWKapiCGjgCsHygRHGsTHmsRHmsQm2yNl7T1T9etLj%2B2ManVHMWUP%2Fq%2BuUTU%2BO7RpQ%2Bb7TiMVYrzMKNdQFar01TvsbC0kVcseIONi%2B7iJ5KHeVZPM9hnSVLJSYTRDrhjYnX%2Bc7k8%2Bx1I5TlEL7qw09rlMbKlMfKlMZyF0tjuaOV8Qq1uPpab724ffN%2Fidel%2B%2F17ZTo6%2Bpd66uB5qXVYBBZwDqxzWOdwDpy1xGYUnODSwT%2FltvVPcPbCLTgT0GxHxNqgE5OP2tCKNFoblgXr2Fa9la3ebxDakMRqnLU4a7GdMb8MDotxGclkuqH9Xva1n13uSur%2BgxPrW6P7H5ryhGyGimbg0QwUzUDRChRNXzHlRbRUzLr6NVyy%2FC7WDZxPoIpkNgNcpxD5y6SZIU1AJwadWGKdYhJJIxtiOF2GySwHsylkU%2BK3FLIp8VoK2ZaotkS1FDISiCm5MI75Fxn19PTH4MWAdpA4R2IdqXXo2BG32zQKm9my6BHOX%2FQZqt4Q7SihHSdonTs2c0VRRjvKZl3UOkNrQ6Qz2lrjJyVOa53Bmc2zKKUlsizBmpTUJGRGkxpN6mJSF6NdRBJGC6W2lhk47RyJy%2BHiCUtlacbW7b2cs%2BazNIJVxNrQjpLZheeDRZGhWgnprReJdUYryojjmWdy6HacEsUpxajOkF7Jm3sFk%2B0YaxIyk5DZhNRqEqdJ0WRoIbUxORyQAFo74hHD0NVFPn5TwILh9UxPlonimFhnszmLtSGKDa1WRiFUrF1VZ%2FnSGqcsqbN%2BbYNq2aPZzh09zOnE0NYJ1kiiqMDj78e8E7XIbEJmNanLr8TFJFY7qY0jxqFx6ElHKiwL7xng1Ev7kEoyvn85zabIMzVvoelmCjg2nNbDprMG6G0UZveuei1k41kDnH16H54STE2nxHEHtONqkhgWVEIwjr%2FTEa%2BIKbTTZKYDR0xiNVJbR%2BwgnoakZhl%2BdJj%2BTQtIdUCqC0yMDc4rVb5AklrWra5x2cVLWbmiB6WO2O%2BRQnDK0hqXb1nKmRsaZMYRzWYzn6uoApACEOz2I77Xd5BIxZ0y56PULiMWjjjNqN3XR7B8gLgVkiYBia4yMV6bdU9rw9R0yvo1dT5%2B3iIqZb%2Bb6wgVCx7nnjPE5jP7mJxK571ohnSyAwg4wXfDmFeHp8iymJSYxGnyJmlb3JUlKpv6aR2qkiUhWRKgox4mD4XoNA95HvQM35PdHMeU70ui%2BPCYWOPokfPmsoLdtTbjQ23SLO9oqa0hwlC8qh%2Fj1YibBbIkIE0CdFRlekqRJHl%2BZjKUGTt%2F7eOSMZYo7mxBncikiaMg8j10Rqm0%2FGy4nTtoNTJ%2Bz5CeGlJYV0O3iqRJXt4sDdBxiVabubJ0OteeBKC1jijK98a4sxMkiUG6rvxawX%2FXUqaHYkyske2mRlzWh6yFZIlPmoRkaUCWBCQ6IIrtrHu6A2js3Bsfr6x1tGeaLc4zqPVHv%2Bi7nmN0aYo5ECPbpPgb6jjywGdJQKpDUh1iUg9j7BEOmpN08LBTJrEY6zjau44MCRI00iLxhiuY1MPzYpxVOWBSwGYKTzqMcbOd3I4znDvKrL9EzjnaUae0qcE5h8ORzZ7lsw%2BCFEz1BUyvyJDBTRVUNcSkCqlSCpWYROeNYq0kCPIprM0h253ynKi0zmjFhjS1OJcjWcB4At%2BXhL7C9xXSV2wYrGLrAYdWhcjyRX1CBCE2U5jMo9Y7glSg4yI2UxTDFNcJsnNQDgXfeG4v%2F%2Fj8HlqtY%2F8mj3XGd178BX%2F99FvUS4c3hJEOv%2BzRKAdUSz6Nss%2Fm5Q0W9pdRocfEiqpU19%2B6ep0N1XZrFdZ6CGEIwoyp8X5M5hHpMgcmKiiZl1UIaEWGF74%2FxttvHWCwP2RwoIwQR54mP%2FnpAR574hX%2BYtdeTGbxvblnhANdcKRlQeBJeoo%2BaxfVadQKCEBIQRr6z6vtt65db5HXWqNwVmGNwvNjwmLG9EQfqQ4YPVhn%2FvpSCEqh4IPRhBe%2Bt5%2FpyWmGh8rUayEAI6NNnnrmDR7%2B85%2Fz3gcRvVWFmjkx5inpEYiSZGE1ZOVwjXLJR5AfLlJKROC9IJ578cqrjBS7rZE4J3FWYJ0EHLpdZ9%2Fba%2Fj3l9YRpwqljmwOKQVxAv29Pjd8ehmBL%2FnqM%2B%2Fyzr6Yakkc%2BauMfF82OMSqgP7ekEYlxFhHaiyZcWTGkllAeHeIZ3dfcTl1%2F1vWSZzNL%2BsEzuZHkDWKt%2FecxQ9fXkUUewT%2BkVuMlAKlBDpzJKmh4KnDTof5ylKHUoKhdWV6l5UIPNUBmwdnHJlxyFTcrK65Zm3VBcEt1krhrMI61QHNM%2BmcpLf3A5YsPoizFcbGy1grkZ1M0mke5yD0QMn8vltZ5jCpY3h5ifUX9LNwWZXQV52SCqQU%2BShEXmIhUdY%2Bri4JixP%2B2gWXWeENW5ODOStxbi6TxviEQZuhofdZOBCR6DIHJ4vgYP5Zb6zr7JFzhc0yR6IdQ0sKnPOJAVad3kepkmdNiBm4zjjztxB4Ur2jYvugAHjqqU%2BfTqXwDYtcY22eQ%2Bck1s7lMoeWCCxZ5jMysoyf71nGyFgZJV3H0RnrBMY44tixeGnIGZv6GVpaQyhBks6Uc37e5vJnrMMY9meR2f7obee8qACeffanI5dtWrFLFMPMoc50zgtz0NzFGVetzd10TlIpH2J44Sj1qmG6WaYd%2B7mbDlptR2%2FDZ%2BvlQ3zs1xYzOFxBdaye79LhpZUoKRNhxZMiMjc8dOs5r%2Bav2qUvP7l9tV8u3Y%2F0rrdOipnGcU7kjnbuZ0aBI47LvPv%2BMva8s4BYO7Zc3M%2Bm8xdRqgYkiSHNcpcyY0kPa4T8PM4spKn5dhJlD9597YYfzec5AnBGjz1500VeWNgJ3kV5uTtQnVLbTgycldBpkgNjCzhj48Wctn6YzFiS1JDZua7sLquxjjSzP04Ss%2BPmS1d%2Fs5uBXwbYkfjS479zvfLC%2B3Fq9WHZnAfonMQaUJ7P1is%2BQ1CokqRZDjMLON81SI39IEnNI2P79j15%2B7UXHPX%2FhMcCBODuHTfWBvv77lQyvAuneufcm2seY0CpkF%2B%2F6npK5WqXe53ROjLroiQ1X56cmn706gvX7O9eq1vHBTij%2Bx%2B%2B85RyofqHUvg3Oqu8%2BY5aA54Xsu267ZTKtSMAjQWdZbtbUbzjk6cvea177qPphABn9MAX7zk38Mo7Jf7WfEMXWCPwvIAbPrudciV3MG8AR5KZH7Zi%2FeCZKwb%2BqXuuY%2BnEf54Bf3TvI%2F953%2B89cEk7jrdlGa%2FbzoburCL0JAXfoxgoAl%2B8B%2BktP%2Fjx33%2FsZOAAVPcHJ6J%2Fe%2FFf3xhcOfC31WL%2FQef8X1EyqJ23eQOlUjiRmeRL4wc%2F%2FNypw4t%2B8M1dzx15gB%2BnTqrEH6Wbf%2FfegaWDS8%2B9%2FbZtfrHsv1wp1vd2P3My%2Bl8TmhAF078BIAAAAABJRU5ErkJggg%3D%3D&logoColor=FFFFFF">
+      <img alt = "Requires Balm" width="300" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/requires-balm.svg">
     </a>
     <br><br>
     <a href="https://modrinth.com/mod/yacl/versions" target="_blank">
-      <img alt = "Requires YetAnotherConfigLib" width=400 src="https://img.shields.io/badge/Requires-YetAnotherConfigLib-E7BB4E?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAADZp5qVybcLXwAADlZJREFUaEOVmmuMXddVx39r73PPvfPyeB72xHYSJ45dJ6nbvICUR0oVtRUqVT4g0iKh8qFCiE8lgAQVH0giVEGK4ANSQdDSIiqlD0qUSiSQkPSRNIUU08ZJGsevOLZjx44fM%2BN53Ln3nL0WH%2FY%2BZ85cjx2zRlvnnH322fu%2F9nrvO3LXXXcZiczqWywSIiID%2FfW9qlbPBsh6Y67mvkmqCml9QBKGquuSNdxgR4NE0pdXIhHhXcalvbhk%2FitSNWc1dfV9czIzW2XgchiuZtfehSTRYH9Ng%2FMOPieSBnapblzVeblGmrC6V9W6DY79%2F7TBeZr3zTWrVjHRkIyQVOjyW%2FOuZDRFmnrWDlmHGsOvmi7HWK1C61ETWJOiAgpiHsGlXRHEwCs4M6TxZRxvqd8a1o6JZsiqba5LTfCNvlqFLuGqMbDpBWoSwMQw8YBYLxgLSwalt3pK1MyCgWIES8phEsS6XbV%2BUBPxYqKm7lJgTarWH8BRq9BV0SATwZm9wyKvnp5lptPig7cPs%2BDneKW7JH1nklxera%2BlODmwZHJ2aZm7do7LdCZy4PQss1kp6qKYzFZ1u7GZ69poNUbuuOOOVf0dYP6SZzUzTEqMU2dL9mzv85sf2cGH9mxm8%2BYxXn57kcefO8BXvnUS54aZ2eQxw2aXS1nsBz55zzS%2F9kt7uG3rKHPLZ3nm5VN8%2Fdlj7D0o7NiSWwYSo0Bab0B1mngqRuT22283MzMREVW1pv%2BtPqiCCyqEUPDauUX%2B7P6buP%2BjG9iyeQyhQMuAZDn9IvDTw47Hnn%2Bdv%2FnOBeNsKb%2Fx0Un75L275X07S9rtFmgfyTL6pePMuQX%2B7Ttn%2Bdy%2FnGX3eEDzDiZRMQYBD15rBqpBV2LAzNAgDLs%2BD3xmmnvev40xBFe5PhUgIOYwG%2BKi9Tjw5jK95S43b72WiWGlsHkKAiaegKDJvkIBz72yxOe%2BcgTtC5mP6jrIQLKPNSp2WRtoflzRibkev3rv9Xzszp0M%2BQKr%2FbalP6FwgQW%2FgPPw%2Fl0t7t4zwejoMj2WUBGcZGASv1WjNKU%2F%2FA733rmR3%2F34Lo6d6KJrPXMTi1TAawaqm7TLUgWUEELVzJJPWVgpmR7tkZcBygxnimEEM9SUYEaQgGjAl4L0BQsFRhe1FRRFSYlTcqdOIetOY8UK18x4CCXEV2vjy4BBk7SkisTW9DKND02qZM5MKJVW5jALCAZobBL3PzKuoNGlmBmmAbNoQ2KCabVZYKqoBUwdBjjvAbWgIUG6JP%2B4pCtGocHe1ei8RmSsKO1WBzQQfV%2F0lGagTggS7cWZRAatxKwECzhxiAmimlQPDMU04KxExMgyB9iaWHclMjNzgzlJQ2rVoNWHoiAb2UDXFRAcph4NoCF9Kxlt7%2FDSJtDiQr9gdrnDio5SiMecR10bRDCLkhEDCyWBQNsvQAyOTQgkrYs3q6pkIpL81WWoufvBosp02hfJMoGkMqbggzBUCJl6Dr05yj8%2Fe4jPfmEfD3z%2BKA888gZ%2F%2Bg8H%2BMZ%2FnWT%2FnLHCMJ68NnsA1NBgeAtgy1YEXaPrTY4kpe%2BV1viZmZmHElhrDjQEFQOBfmEcPrjMr3%2FsOu77yEY2dkDUoVqCKt63ON%2Ft8LV%2FP8FvP%2FxTnnx2noP7jRNzPTt5upC9%2B7r2zPdm5XsvzrJlos%2BOrXkMWSokXSKYkbcnKJiSF148Je0hT5Z5EEOukCL6mZmZB5NxJKYk2mD0ERy92McIPPL7O%2FjMJ7YwvkGRYDgEDQKywtJS4C8evcgjX9zH5FSbTRszGxkXGe446QwZY%2BMiY2M5y%2FMdHntmP%2BNbrmPP1glMe0k7PIgnb3W47cYRdt7s2X%2FmPEeOZ0wMZ4hcPsv1mzdvfqjZYWYoEIJw7MACn%2FrwFh78vZ3cc3dO2y2jwRCV6Gk0p%2BsCjz5xjM9%2F6QjbrxsnzxzOeRHnEHGYgxBzVfK8b2PjmTzx1D5279rE9TcM4bTEkaMmhFCSDc2x7boxfm7PFJOivPTDeWR4EnH92ptVOFmPATBCEC52HX%2F%2Bhzv4nftnuGHTRaRnmBoOh6lgQXHOse%2BE49MP7mfblg6%2BJTgv5pwTJw4k%2BSkBJwGRIB7IWsMcOnOOu39mjKn2EGqOYAE1w1Ck7DOZB27bOcG1N43x1P%2B%2BQ%2B4VlxS86Vhc6jCrgxl0e8rdN%2Fe57xdGmewsQn%2BEzIbxDOHJcSKIE4J2%2BO9X34J%2Bmyw3zAfEm%2BBBHGQC3km8CngcjozhkSFeeankwIFAIW2UAnEGTrHQAm1T6jA5gZ99b5s7di%2FR7TfTvNVY5dJ11XjNWOkHNk%2FltPMWoTBUY96CgapVaS9F2eHVl3tsnGhjOMSBuFXDTJVDlIDzOJch4hEBhoxDh86yUi6jVlCGMgY9FIvmBzjaTtg0Mcpyf20JW8UoV3HSfNkPRqfdQTUCVlU0pKYamVBjbm6JC2fadPIch4sBLJUBRmQ06pEgSKwpxGFmSMe4cCF6OQ3hklhkGtXEeU%2BeZfSL1Xq5Sc65SrMimRmhipSprb4EUUEUTENkxAWcRP2MExnOQIgGLAl8EgMAioB28JlhIcc0lpomDhOHGgSNWVPkWSp%2BaiYqRtcNZA4o%2BiVmQpRnpMhQJQFhw8YRJjb3KEIPR9p9JUkAM3MoQgBCtRnJI9m8MDHRwcxHFykWd6hyl2ZoCJRlSVmGpJnrSGC9zqGW4%2FT5JbpFH3EOqbgGopYG1EBkhd23es6e7RpmJrUKGYKJYBGsCaaAOgTBOwcEdtx0LViI781BtGO8Cs4cwZTlfsk7F5YYyZN8UypRYV1zLkQyu9Eh4ZXDK7xytEdBh9It0LMV%2BqaUJqgIKkrmT%2FHLt17L1qlc%2Bn0T1SihxABiAdOAqOHMIdYB%2BnQXhDt%2FMeeGnV0Ic6AZFoBCIQQoA61CIGtz%2BO2cVw%2B16eSrBVZlwGaG37Rp00NNKcR7M%2B0bLzx9XnS0x8bt42T5EFkR9VTM4zSjsBZD457RoZzH%2F%2FMtNmzIq%2BmTQcRFoxUYyCKlGqdOz%2FFHn97De7Z1cKGLJwccogamFLnjnPR47sezfPWbxzi3eJFOntWOoJn2%2BOnp6QcrrioGzIL4bEUW%2FSzfemKWgyeV7Zun2DqZIVLgQwRWuBInyo3XTeHb1%2FDMc68zPJzjMiw4J3VtK2Yg0l1qcfLtRT77B%2B%2FlV24bp22KUSY78CCKIBw93%2BHLTxzn7%2F%2FpvC27ZRnJh2IqHhO5GisQJdAAb9HRCZABbcbHRzn82jDffHI%2F7ekpbr1RyAUsKAaoCcNeueumnO3Xj%2FCjN85x%2FEgmC5lQqlCWnrNLQS6cWuS6XfDHn9rNfbdvwbNIsACaEUxQhW4pfPuVef7y715k796MLTMi7SyWTlVkrza5usott9xS60%2FzBcmdahBMM5bLJc6cPM43%2FupD3L1nHNeD4KFvipSG8yXdLPDmmZx9r61w5PBpZi%2BUhP4Q11yrduMukZt3jHPt2ARDpdEP3Xg4hlISEEY4frzLJ%2F7k%2B3TGh5kYcgit5BMFnE8oZfWUBNZngOoQ1xRTNTOkDCXHjy3yxYd%2Fng9%2FwCP9jOACpZZoMJzlmBVYNksRZlgJUIYC04yspWTWw5Ux9zcgWBndshjBLePZxIEDPX7r4R%2BwedM4XhwisVwl%2BTSpgnwDZ7Oot2Z1BtFfixNxDrz3QM78yjxYIIhRhhjMEDAX4gJhDAlLtO0io1mXsfwibb2ICyGmIgglIRb3IihQBoeGgjnnUphLtTYOzCc3W6Uxa9u6gaxBJrjoIVKk6YceZoHCSkIKOmYW8xlCrCPEQAQNYFqlFooSCGj0%2BQghnWiYZZhBMAUyRCwxEEmIc1RerVqTKmVq0KA6RZNftXwJhYJC0DiZWVSJOmfSEHcxnuvGfAohIJSNeBN3VLFgOE1M194xnm3XYytQq1jqa13Um8UD2QpURUm9Yl%2FHcXGhTckoJjkhpQqIIOLBXAIVxwsO8226dCi1FVUBI1hIqYVE90mLnnNcmFsEvJlzYs5hzlBRLFZPA6xEGpRATU1Gquu2yZznf3SafacXCfkiUCYGU7OAqEe0Q893eKuvnJrz%2BH7OkCqtdBJROwgAbxRZxoE3PU8%2BdZSJybZElamRxAOly5CfmpoaqMjWUlMa3gmnzxU8%2FZM32NYZ55rpnHa7A6qIBgSPk4zuUotn9p7nr79%2BkK999wQtWmwcGWNs1AOGaRljc5bTLYwXfjLPF%2F7xJY5cmGd0aDSpkVXgK0VuwoKEzU9OTtYMDKpORSJVfm%2B0cmFp0fP4029xenGFDUPTTLdHGM4cC0sbeH7vHH%2F7r2%2FypccOsjzvsb7y3R8e439eO4%2B0hxkf28BwDt1emx%2B%2F0eOr%2F3GULz%2F6Bs63GR0ZWfX7lbrUwSvyTsqDamy7du2qny7HQPWsqqZmYqqsqHF2pW%2FMzsnHP3gDO7aPsO%2F1eb7%2F4knojDAz1sJVKbIYC0XJ4oUut7xnnA%2B8b4ILZwq%2B%2FYPjwDCT0%2B0Ysryvj9ZrnU%2B%2FVcV6PnJzCQON9LTmruqTxg%2FdiYk4gSkmsTaYX1QW52BkytEeEVqF4Y20ixFIlaP6BaFYMs6NlkyOKt4cos7Sb22Ya0qgCmSVO65x1T%2Bzys6dO69aAtXVUmFDw4029iAubpXESWDiwW6sEaCs9aF6D8KafKcGmqza1vw%2BmNa7rBdqUpMZEcE5wTkX0z7n6iwxtlRGpjGxz8Vn78A7zMXCxqX0GHGGCBbzNiLoFHziACrwcQNXN%2FOqGFiPKrCr9%2B%2FS6q2NIGU1r68iCVVZXYFnFXDFWNW9KoGKoyu1Zo50Sb40ADRNbqrxgLbShsbi9U42gTbHNVvzm%2FWolkBj8FWTRaoWqwCTFqyMf43om%2BObcw1s%2FCVUDW9%2BZpf7Z4%2FBQelad9aiTx%2BtA7QiGpKoyS7d%2FauiJhPVOv8HbCY2WzNJU0UAAAAASUVORK5CYII%3D">
+      <img alt = "Requires YetAnotherConfigLib" width=270 src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/bea139c3e815b97073cc4c22436e384f34908583/badges/requires-yacl.svg">
     </a>
+
+<hr>
+
+<h1>🚨 Disclaimer ⚠️</h1>
+This mod is not a hack. It only works on servers that have this mod installed.
+<br><br>
+It's intention is to allow server owners to let survival players use flight with different settings if they choose so.
+<br><br>
+Attempting to use this mod on a server that <b>explicitly does not allow flying</b> can and will result in a punishment that <b>I</b> (the mod creator) will not be responsible for.
+<br><br>
+<i>Fly responsibly!</i>
+
+<hr>
+
+<h1>📃 Features 📜</h1>
+
+<details>
+    <summary>
+        <h2>🪽 Fly in Survival Mode</h2>
+    </summary>
+    <ul>
+        <li><h3>Use <i>/flight</i> to toggle flight in survival mode!</li></h3>
+        <li>In newer versions, you can also press <b>CTRL + ALT + F</b> to toggle flight!</li>
+        <br>
+        <li><b>Command Usages:</b> <code>/flight</code>, <code>/flight <i>enable/disable 'target(s)'</i></code></li>
+        <li><sub><i>Only server operators can toggle flight for others players.</i></sub></li>
+        <br>
+        <p>
+            <img alt = "/flight Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flight%20command%20small%20lol%202.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <h2>⚡Flight Speed</h2>
+    </summary>
+    <ul>
+        <li>Use <b>ALT + SCROLL</b> to change flight speed, and press <b>B</b> to reset your flight speed <i>(client-side installation required).</i></li>
+        <br>
+        <li><b>Command Usages:</b> <code>/flightspeed <i>set speed% `target(s)`</i></code>, <code>/flightspeed <i>get `target`</i></code>, <code>/flightspeed <i>reset `target(s)`</i></code></li>
+        <li><sub><i>Only server operators can change the flight speed for other players.</i></sub></li>
+        <br>
+        <li>Use <code><i>/flightspeed allowmodification</i></code> to toggle whether all players should be able to change their flight speed.</li>
+        <li>If they are a server operator, or have a LuckPerms permission node <i>(see below)</i>, this will not apply to them.</li>
+        <br>
+        <p>
+            <img alt = "/flightspeed Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flightspeed%20command%20small.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <h2>ⓘ Flight Status</h2>
+    </summary>
+    <ul>
+        <li>Displays if the target player has flying abilities.</li>
+        <br>
+        <li><b>Command Usage:</b> <code>/flightstatus <i>`target`</i></code></li>
+        <li><sub><i>Only server operators can view the flight status of other players.</i></sub></li>
+        <br>
+        <p>
+            <img alt = "/flightstatus Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flightstatus%20command%20small.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <h2>👀 Crouch Flight</h2>
+    </summary>
+    <ul>
+        <li>Allows the player to crouch in-place while flying.</li>
+        <li>Hold <b>CTRL + SHIFT</b> to use crouch flight.</li>
+        <br>
+        <li><i>Anyone</i> can use this feature, if they enable it client-side in their options.</li>
+        <br>
+        <p>
+            <img alt = "Crouch Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/crouch%20flight.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<hr>
+
+<h1>⚙️ Modes</h1>
+
+<details>
+    <summary>
+        <h2>✨ Friendly Flight</h2>
+    </summary>
+    <ul>
+        <li>Temporarily disables player flight abilities when entering combat or being attacked.</li>
+        <li>For <i>each player</i> involved in combat, their flight will be disabled for <b>20 seconds.</b></li>
+        <br>
+        <li>You can choose if flight should be disabled from <code>player combat</code> <i>and</i> <code>mob combat</code>, or <code>player combat only</code>.</li>
+        <br>
+        <li>For singleplayer users, set the <code>Friendly Flight</code> option to either <code>Players and Mobs</code>, or <code>Players only</code>.</li>
+        <li>For server owners, use the following command: <code>/friendlyflight <i>off/players_and_mobs/players_only</i></code>.</li>
+        <br>
+        <p>
+            <img alt = "Friendly Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/friendly%20flight.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <h2>🦋 Elytra Flight</h2>
+    </summary>
+    <ul>
+        <li>Requires players to wear an elytra to use flying abilities.</li>
+        <li>Elytra durability will decrement as the player flies.</li>
+        <li>The faster the player's flight speed, the more elytra durability will wear down.</li>
+        <br>
+        <p>
+            <img alt = "Elytra Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/elytra%20flight.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <h2>♨️ Flight Exhaustion</h2>
+    </summary>
+    <ul>
+        <li>Makes players lose hunger points when using flying abilities.</li>
+        <li>The faster the player's flight speed, the more hunger they lose.</li>
+        <br>
+        <p>
+            <img alt = "Flight Exhaustion" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flight%20exhaustion.gif?raw=true">
+        </p>
+    </ul>
+</details>
+
+<hr>
+
+<h1>📖 Server Owners Manual</h1>
 </div>
 
----
-
-# Flight (and */flight*)
-<ul>
-    <li>Allows the player to <code>fly in survival mode.</code></li>
-    <li>By default, <code><i>anyone</i></code> can use this command.</li>
-    <li><b>Command Usages:</b> <code>/flight</code>, <code>/flight <i>enable/disable 'target(s)'</i></code></li>
-    <li>Only server operators can toggle flight for others players.</li>
-    <li><code>This feature is available in all versions!</code></li>
-    <li>You can press <code>CTRL + ALT + F</code> to toggle flight <code>(exclusive to newer versions, 1.3 and above).</code></li>
+<details>
+    <summary>
+        <h2>🔑 Permissions</h2>
+    </summary>
+    Use <i>/permissions</i> to set the permission level in which players can use basic Survival Fly commands. These commands include...
+    <ul>
+        <br>
+        <li>/flight</li>
+        <li>/flightspeed</li>
+        <li>/flightstatus</li>
+    </ul>
+    <h3>Permission Levels</h3>
+    <ul>
+        <li><b>Regular</b> <i>(default option)</i></li>
+        <sub><i>Anyone can use commands.</i></sub>
+        <br><br>
+        <li><b>Moderator</b></li>
+        <sub><i>Players that bypass spawn protection can use commands.</i></sub>
+        <br><br>
+        <li><b>Gamemaster</b></li>
+        <sub><i>Players that have higher authority, such as permission to use command blocks, change gamemode, change difficulty, etc. can use comands.</i></sub>
+        <br><br>
+        <li><b>Admin</b></li>
+        <sub><i>Only players with operator can use commands.</i></sub>
+    </ul>
     <br>
-<p>
-    <img alt = "/flight Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flight%20command%20small%20lol%202.gif?raw=true">
-</p>
-</ul>
+Note: Permission level "Regular" means that players can only use Survival Fly commands on themselves. Only operators can use these commands on other players.
+</details>
 
----
-
-# Flight Speed
-<ul>
-    <li>Changes the <code>player's flight speed.</code></li>
-    <li><b>Command Usages:</b> <code>/flightspeed <i>set speed% `target(s)`</i></code>, <code>/flightspeed <i>get `target</i></code>, <code>/flightspeed <i>reset `target(s)`</i></code></li>
-    <li>Use <code>/flightspeed allowmodification</code> to toggle whether all players should be able to change their flight speed. If they are a server operator or have a LuckPerms permission node (see below), this doesn't matter <code>(feature only available in version 1.3.7 and above)</code>.</li>
-    <li>You can also use <code>ALT + SCROLL</code> to change flight speed, and press <code>B</code> to reset your flight speed <code>(client-side installation required).</code></li>
-    <li>Only server operators can change the flight speed for other players.</li>
-    <li><code>Exclusive to version 1.2 and above.</code></li>
+<details>
+    <summary>
+        <h2>🔗 LuckPerms Integration</h2>
+    </summary>
+    You can use<a href="https://modrinth.com/mod/luckperms">LuckPerms</a>with this mod!
     <br>
-<p>
-    <img alt = "/flightspeed Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flightspeed%20command%20small.gif?raw=true">
-</p>
-</ul>
+    <sub><i>Only available on version 1.3 or higher.</i></sub>
+    <br><br>
+    <h3>Permission Nodes</h3>
+    <ul>
+        <li><b>survivalfly.flight</b> - Allows <i>/flight</i> and <i>/flightstatus</i>.</li>
+        <li><b>survivalfly.flight_speed</b> - Allows <i>/flightspeed</i>.</li>
+    </ul>
+    Note: LuckPerms is optional! Meaning, if you don't want to use LuckPerms:
+    <ol>
+        <li>Command permissions are based on Survival Fly's built-in "permission" system, which you can view above.</li>
+        <li>With LuckPerms installed, permissions are determined by the permission nodes, listed above.</li>
+    </ol>
+    Due to a<a href="https://github.com/LuckPerms/LuckPerms/issues/3963">NeoForged 1.21.1 incompatibility issue w/ LuckPerms,</a>LuckPerms will not work with this version of Minecraft with NeoForged.
+</details>
 
----
+<hr>
 
-# Flight Status
-<ul>
-    <li>Shows whether the target player has flying abilities.</li>
-    <li><b>Command Usage:</b> <code>/flightstatus <i>`target`</i></code></li>
-    <li>Only server operators can view the flight status of other players.</li>
-    <li><code>Exclusive to version 1.1 and above.</code></li>
-    <br>
-<p>
-    <img alt = "/flightstatus Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flightstatus%20command%20small.gif?raw=true">
-</p>
-</ul>
+It is recommended that players install this mod client-side to get the best experience on servers that allow this mod.
 
----
+With that being said, <b>only use this mod on servers that have it installed.</b> I am not responsible for any punishments you may receive if you choose to view this mod as a hack.
 
-# Crouch Flight
-<ul>
-    <li>Allows the player to <code>crouch in-place while flying.</code></li>
-    <li>Hold <code>CTRL + SHIFT</code> to use crouch flight.</li>
-    <li><i>Anyone</i> can use this feature, if they enable it client-side in their options.</li>
-    <li><code>Exclusive to newer versions (1.3.1 and above).</code></li>
-    <br>
-<p>
-    <img alt = "Crouch Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/crouch%20flight.gif?raw=true">
-</p>
-</ul>
-
----
-
-# Friendly Flight
-<ul>
-    <li><code>Temporarily disables player flight abilities when entering combat, or being attacked.</code></li>
-    <li>Flight will be disabled for <code>20 seconds,</code> for each player involved in combat.</li>
-    <li>You can choose if flight should be disabled from <code>player combat</code> <i>and</i> <code>mob combat</code>, or <code>player combat only</code>.</li>
-    <li><code>For singleplayer users,</code> set the <code>"Friendly Flight"</code> option to either <code>Players and Mobs</code>, or <code>Players only</code>.</li>
-    <li><code>For server owners,</code> use the following command: <code>/friendlyflight <i>off / players_and_mobs / players_only</i></code></li>
-    <li><code>Exclusive to newer versions (1.3 and above).</code></li>
-    <br>
-<p>
-    <img alt = "Friendly Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/friendly%20flight.gif?raw=true">
-</p>
-</ul>
-
----
-
-# Elytra Flight
-<ul>
-    <li>Requires players to wear an elytra to use <code>flying abilities.</code></li>
-    <li>Elytra durability will decrement as the player uses their <code>flying abilities.</code></li>
-    <li><code>The faster the player's flight speed, the more elytra durability will wear down.</code></li>
-    <li><code>Exclusive to newer versions (1.3 and above).</code></li>
-    <br>
-<p>
-    <img alt = "Elytra Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/elytra%20flight.gif?raw=true">
-</p>
-</ul>
-
----
-
-# Flight Exhaustion
-<ul>
-    <li>Makes players lose hunger when using <code>flying abilities.</code></li>
-    <li><code>The faster the player's flight speed, the more hunger they lose.</code></li>
-    <li><code>Exclusive to newer versions (1.3 and above).</code></li>
-    <br>
-<p>
-    <img alt = "Flight Exhaustion" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flight%20exhaustion.gif?raw=true">
-</p>
-</ul>
-
----
-
-## /permissions command
-Sets the permission level in which players can use basic Survival Fly commands. These commands include:
-- /flight
-- /flightspeed
-- /flightstatus
-
-### Permission levels:
-#### Regular (default option)
-- Anyone can use commands.
-#### Moderator
-- Players that bypass spawn protection can use commands.
-#### Gamemaster
-- Players that have higher authority, such as permission to use command blocks, change gamemode, change difficulty, etc. can use comands.
-#### Admin
-- Only players with operator can use commands.
-
-Note: Permission level "Regular" means that players can only use Survival Fly commands on *themselves.* Only operators can use these commands on other players.
-
-#### (since: v1.3)
-
----
-
-# LuckPerms Integration
-
-## You *can* use [LuckPerms](https://modrinth.com/mod/luckperms) with this mod! (Fabric, NeoForged and Forge *only*)
-
-## Only compatible on *version 1.3* of the mod or higher.
-
-### Permission Nodes for Survival Fly
-- **"survivalfly.flight"** - Allows */flight* and */flightstatus* execution on *self.*
-- **"survivalfly.flight_speed"** - Allows */flightspeed* execution on *self.*
-
-### Note: LuckPerms is *optional!* Meaning, if you *don't* want to use LuckPerms:
-1. Command permissions are based on Survival Fly's built-in "permission" system, which you can view above.
-2. With LuckPerms installed, permissions are determined by the permission nodes, listed above.
-
-### Due to a [NeoForged 1.21.1 incompatibility issue w/ LuckPerms,](https://github.com/LuckPerms/LuckPerms/issues/3963) LuckPerms will *not* work with this version of Minecraft on NeoForged.
-
----
-
-# For older version players (*1.21.11 [not including 1.21.1]*, and below)
-
-### Players *should* install this mod for themselves client-side, otherwise they will not be able to read messages when executing commands.
-
-### Commands will still work, but messages will be unreadable. This issue has been *fixed* in version 1.3 for Minecraft 26.1 *and above.*
-
-### To change permission level for commands, locate the "survivalfly-config.json" file, and set the permission level to one of the following strings:
-- **"REGULAR"** *(now called "ANYONE" on version **1.3** and above)*
-- **"MODERATOR"**
-- **"GAMEMASTER"**
-- **"ADMIN"**
-- **"OWNER"** *(no longer exists in version **1.3** and above)*
-
----
+<hr>
 
 Created by Dillon8775. All rights reserved unless explicitly stated.
