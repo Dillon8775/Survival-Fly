@@ -1,6 +1,7 @@
 package net.dillon.survivalfly.main;
 
 import net.blay09.mods.balm.Balm;
+import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.survivalfly.client.config.ConfigurationScreen;
 import net.dillon.survivalfly.helper.ModConstants;
 import net.dillon.survivalfly.packet.ServerPacketHandlers;
@@ -10,11 +11,11 @@ import net.dillon.survivalfly.packet.serverbound.UpdateFlightC2SPacket;
 import net.dillon.survivalfly.packet.serverbound.UpdateFlightSpeedC2SPacket;
 import net.dillon.survivalfly.packet.serverbound.UpdateServerOptionsC2SPacket;
 import net.dillon.survivalfly.util.PlayerAbilitiesExtensionImpl;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.*;
 
-import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.task.CommonTasks.sendUpdateMessage;
 import static net.dillon.survivalfly.helper.ModConstants.MOD_INFO;
 import static net.dillon.survivalfly.helper.ModHelper.modEnabled;
@@ -63,7 +64,7 @@ public class CommonEvents {
 
         sendUpdateMessage(MOD_INFO, serverPlayer);
 
-        ((PlayerAbilitiesExtensionImpl)serverPlayer).setEverEnabledFlight(serverPlayer.getAbilities().mayfly);
+        ((PlayerAbilitiesExtensionImpl) serverPlayer).setEverEnabledFlight(serverPlayer.getAbilities().mayfly);
     }
 
     /**
@@ -105,7 +106,10 @@ public class CommonEvents {
                 ReceiveServerOptionsS2CPacket.class,
                 ReceiveServerOptionsS2CPacket.CODEC,
                 (player, server) -> {
-                    openScreen(ConfigurationScreen.configScreen(server.to(), server.hasPermission()).generateScreen(null));
+                    ClientTasks.tryOpenYaclScreen(
+                            () -> ConfigurationScreen.configScreen(server.to(), server.hasPermission()).generateScreen(null),
+                            Component.translatable("survivalfly")
+                    );
                 }
         );
     }

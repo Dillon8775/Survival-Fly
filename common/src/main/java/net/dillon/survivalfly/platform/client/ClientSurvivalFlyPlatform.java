@@ -26,7 +26,8 @@ public abstract class ClientSurvivalFlyPlatform extends ClientModPlatform {
     @Override
     public List<PlatformMenuButton> menuButtons() {
         return List.of(
-                PlatformMenuButton.builder(ClientMain.createMenuButton()).build()
+                PlatformMenuButton.builder(ClientMain.createMenuButton())
+                        .build()
         );
     }
 

@@ -9,6 +9,7 @@ import net.dillon.dillonlib.client.component.DoneButtonBuilder;
 import net.dillon.dillonlib.client.component.GridBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.client.util.KeybindScrollHelper;
+import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.dillonlib.widespread.DillonsSprites;
 import net.dillon.dillonlib.widespread.DillonsWidgets;
 import net.dillon.survivalfly.client.config.ConfigurationScreen;
@@ -32,8 +33,8 @@ import static net.dillon.survivalfly.option.OptionInstances.common;
 @Dill(env = DillEnv.CLIENT)
 public class MainMenuScreen extends DillonLibScreen {
 
-    public MainMenuScreen(Screen parent) {
-        super(parent, Component.translatable("survivalfly.title"));
+    public MainMenuScreen(Screen lastScreen) {
+        super(lastScreen, Component.translatable("survivalfly.title"));
     }
 
     @Override
@@ -42,7 +43,10 @@ public class MainMenuScreen extends DillonLibScreen {
                     if (isOnServer()) {
                         Balm.networking().sendToServer(new RequestServerOptionsC2SPacket());
                     } else {
-                        openScreen(ConfigurationScreen.configScreen(common(), true).generateScreen(this));
+                        ClientTasks.tryOpenYaclScreen(
+                                () -> ConfigurationScreen.configScreen(common(), true).generateScreen(this),
+                                Component.translatable("survivalfly")
+                        );
                     }
                 }
         )
