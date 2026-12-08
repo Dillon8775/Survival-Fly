@@ -172,6 +172,27 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
 
 <details>
     <summary>
+        <h2>🔒 Server-Config Modification through Client</h2>
+    </summary>
+    Since version 1.4, players with administrator permissions are able to modify the server's Survival Fly config through their client, just as if they were modifying their client config.
+    <br><br>
+    To do this, you must download <a href="https://modrinth.com/mod/yacl">YACL (YetAnotherConfigLib)</a>, and then open the Survival Fly config via the mod's main menu like normal.
+    <br><br>
+    Once the config screen opens, the mod will automatically then determine which config to modify (either your local client config, or the server config)
+    <br><br>
+    If you are the owner in a <b>Singleplayer/LAN</b> world, the mod will always attach to your client-config.
+    <br>
+    If you are a player on a <b>server</b> that <b>does not</b> have Survival Fly installed, the mod will attach to your client-config.
+    <br><br>
+    If you are a player on a <b>server</b> that <b><i>does</i></b> have Survival Fly installed...
+    <ol>
+        <li>If you have <b>adminstrator permissions</b> on the server, the mod will attach to the server-config, and any changes you make will apply to the server you are playing on.</li>
+        <li>Otherwise, the mod will attach to your client-config.</li>
+    </ol>
+</details>
+
+<details>
+    <summary>
         <h2>🔑 Permissions</h2>
     </summary>
     Use <i>/permissions</i> to set the permission level in which players can use basic Survival Fly commands. These commands include...
@@ -203,7 +224,7 @@ Note: Permission level "Regular" means that players can only use Survival Fly co
     <summary>
         <h2>🔗 LuckPerms Integration</h2>
     </summary>
-    You can use<a href="https://modrinth.com/mod/luckperms">LuckPerms</a>with this mod!
+    You can use <a href="https://modrinth.com/mod/luckperms">LuckPerms</a> with this mod!
     <br>
     <sub><i>Only available on version 1.3 or higher.</i></sub>
     <br><br>
@@ -217,7 +238,7 @@ Note: Permission level "Regular" means that players can only use Survival Fly co
         <li>Command permissions are based on Survival Fly's built-in "permission" system, which you can view above.</li>
         <li>With LuckPerms installed, permissions are determined by the permission nodes, listed above.</li>
     </ol>
-    Due to a<a href="https://github.com/LuckPerms/LuckPerms/issues/3963">NeoForged 1.21.1 incompatibility issue w/ LuckPerms,</a>LuckPerms will not work with this version of Minecraft with NeoForged.
+    Due to a <a href="https://github.com/LuckPerms/LuckPerms/issues/3963">NeoForged 1.21.1 incompatibility issue w/ LuckPerms,</a> LuckPerms will not work with this version of Minecraft with NeoForged.
 </details>
 
 <hr>
