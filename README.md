@@ -57,7 +57,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li><sub><i>Only server operators can toggle flight for others players.</i></sub></li>
         <br>
         <p>
-            <img alt = "/flight Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flight%20command%20small%20lol%202.gif?raw=true">
+            <img alt = "Fly in Survival Mode" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/fly_in_survival_mode.gif?raw=true">
         </p>
     </ul>
 </details>
@@ -76,7 +76,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li>If they are a server operator, or have a LuckPerms permission node <i>(see below)</i>, this will not apply to them.</li>
         <br>
         <p>
-            <img alt = "/flightspeed Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flightspeed%20command%20small.gif?raw=true">
+            <img alt = "Flight Speed" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/flightspeed.gif?raw=true">
         </p>
     </ul>
 </details>
@@ -92,7 +92,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li><sub><i>Only server operators can view the flight status of other players.</i></sub></li>
         <br>
         <p>
-            <img alt = "/flightstatus Command" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flightstatus%20command%20small.gif?raw=true">
+            <img alt = "Flight Status" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/flightstatus.gif?raw=true">
         </p>
     </ul>
 </details>
@@ -108,7 +108,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li><i>Anyone</i> can use this feature, if they enable it client-side in their options.</li>
         <br>
         <p>
-            <img alt = "Crouch Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/crouch%20flight.gif?raw=true">
+            <img alt = "Crouch Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/crouch_flight.gif?raw=true">
         </p>
     </ul>
 </details>
@@ -131,7 +131,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li>For server owners, use the following command: <code>/friendlyflight <i>off/players_and_mobs/players_only</i></code>.</li>
         <br>
         <p>
-            <img alt = "Friendly Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/friendly%20flight.gif?raw=true">
+            <img alt = "Friendly Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/friendly_flight.gif?raw=true">
         </p>
     </ul>
 </details>
@@ -146,7 +146,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li>The faster the player's flight speed, the more elytra durability will wear down.</li>
         <br>
         <p>
-            <img alt = "Elytra Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/elytra%20flight.gif?raw=true">
+            <img alt = "Elytra Flight" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/elytra_flight.gif?raw=true">
         </p>
     </ul>
 </details>
@@ -160,7 +160,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <li>The faster the player's flight speed, the more hunger they lose.</li>
         <br>
         <p>
-            <img alt = "Flight Exhaustion" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/NEW%20gifs/flight%20exhaustion.gif?raw=true">
+            <img alt = "Flight Exhaustion" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/survival-fly/gifs/flight_exhaustion.gif?raw=true">
         </p>
     </ul>
 </details>
