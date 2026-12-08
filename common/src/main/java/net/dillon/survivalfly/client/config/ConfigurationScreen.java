@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.isOnServer;
 import static net.dillon.survivalfly.option.OptionInstances.*;
+import static net.dillon.survivalfly.packet.ClientPacketHandlers.canFetchServerConfig;
 
 /**
  * The main configuration screen for Survival Fly.
@@ -23,9 +24,29 @@ import static net.dillon.survivalfly.option.OptionInstances.*;
 @Dill(env = DillEnv.CLIENT)
 public class ConfigurationScreen {
 
+    /**
+     * @return if a value should be modifiable.
+     */
+    private static boolean valueModifiable(boolean onServer, boolean hasPermissionOnServer) {
+        // If we can send a Survival Fly packet, determine if player has admin permissions. Otherwise, return true for client modification
+        return !onServer || !canFetchServerConfig() || hasPermissionOnServer;
+    }
+
+    /**
+     * @return if the user has permission to modify on a server.
+     */
+    private static boolean shouldModifyOnServer(boolean onServer, boolean hasPermissionOnServer) {
+        // Determine if a value should be modifiable on a server (for display options)
+        return onServer && hasPermissionOnServer;
+    }
+
+    /**
+     * @return the config screen to modify.
+     */
     public static YetAnotherConfigLib configScreen(ModCommonOptions serverConfig, boolean hasPermissionOnServer) {
         boolean onServer = isOnServer();
-        boolean canModifyOnServer = !onServer || hasPermissionOnServer;
+        boolean shouldModifyOnServer = shouldModifyOnServer(onServer, hasPermissionOnServer);
+        boolean valueModifiable = valueModifiable(onServer, hasPermissionOnServer);
 
         Option<Boolean> serverWarnings = Option.<Boolean>createBuilder()
                 .name(Component.translatable("survivalfly.options.server_warnings"))
@@ -62,13 +83,13 @@ public class ConfigurationScreen {
                                 .group(
                                         OptionGroup.createBuilder()
                                                 .name(
-                                                        onServer
+                                                        canFetchServerConfig()
                                                                 ? Component.translatable("survivalfly.options.server_options")
                                                                 : Component.translatable("survivalfly.options.local_options")
                                                 )
                                                 .description(
                                                         OptionDescription.of(
-                                                              onServer
+                                                              canFetchServerConfig()
                                                                       ? Component.translatable("survivalfly.options.server_options.description")
                                                                       : Component.translatable("survivalfly.options.local_options.description")
                                                         )
@@ -78,18 +99,22 @@ public class ConfigurationScreen {
                                                                 .name(Component.translatable("survivalfly.options.enable_mod"))
                                                                 .description(
                                                                         OptionDescription.of(
-                                                                                optionTooltip(Component.translatable("survivalfly.options.enable_mod.description"), canModifyOnServer)
+                                                                                optionTooltip(
+                                                                                        Component.translatable("survivalfly.options.enable_mod.description"),
+                                                                                        valueModifiable,
+                                                                                        shouldModifyOnServer
+                                                                                )
                                                                         )
                                                                 )
-                                                                .available(canModifyOnServer)
+                                                                .available(valueModifiable)
                                                                 .binding(true, () -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         return serverConfig.enableMod;
                                                                     } else {
                                                                         return common().enableMod;
                                                                     }
                                                                 }, v -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         updateServerConfig(serverConfig, server -> server.enableMod = v);
                                                                     } else {
                                                                         Balm.config().updateLocalConfig(ModCommonOptions.class, config -> config.enableMod = v);
@@ -103,18 +128,22 @@ public class ConfigurationScreen {
                                                                 .name(Component.translatable("survivalfly.options.permissions"))
                                                                 .description(
                                                                         OptionDescription.of(
-                                                                                optionTooltip(Component.translatable("survivalfly.options.permissions.description"), canModifyOnServer)
+                                                                                optionTooltip(
+                                                                                        Component.translatable("survivalfly.options.permissions.description"),
+                                                                                        valueModifiable,
+                                                                                        shouldModifyOnServer
+                                                                                )
                                                                         )
                                                                 )
-                                                                .available(canModifyOnServer)
+                                                                .available(valueModifiable)
                                                                 .binding(Permissions.ANYONE, () -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         return serverConfig.permissions;
                                                                     } else {
                                                                         return common().permissions;
                                                                     }
                                                                 }, v -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         updateServerConfig(serverConfig, server -> server.permissions = v);
                                                                     } else {
                                                                         Balm.config().updateLocalConfig(ModCommonOptions.class, config -> config.permissions = v);
@@ -122,7 +151,7 @@ public class ConfigurationScreen {
                                                                 })
                                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                                         .enumClass(Permissions.class)
-                                                                        .formatValue(v -> !canModifyOnServer ? DillonsTexts.BLANK : Component.translatable(v.getTranslationKey())))
+                                                                        .formatValue(v -> !valueModifiable ? DillonsTexts.BLANK : Component.translatable(v.getTranslationKey())))
                                                                 .build()
                                                 )
                                                 .option(
@@ -130,18 +159,22 @@ public class ConfigurationScreen {
                                                                 .name(Component.translatable("survivalfly.options.allow_players_to_change_flight_speed"))
                                                                 .description(
                                                                         OptionDescription.of(
-                                                                                optionTooltip(Component.translatable("survivalfly.options.allow_players_to_change_flight_speed.description"), canModifyOnServer)
+                                                                                optionTooltip(
+                                                                                        Component.translatable("survivalfly.options.allow_players_to_change_flight_speed.description"),
+                                                                                        valueModifiable,
+                                                                                        shouldModifyOnServer
+                                                                                )
                                                                         )
                                                                 )
-                                                                .available(canModifyOnServer)
+                                                                .available(valueModifiable)
                                                                 .binding(true, () -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         return serverConfig.allowPlayersToChangeFlightSpeed;
                                                                     } else {
                                                                         return common().allowPlayersToChangeFlightSpeed;
                                                                     }
                                                                 }, v -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         updateServerConfig(serverConfig, server -> server.allowPlayersToChangeFlightSpeed = v);
                                                                     } else {
                                                                         Balm.config().updateLocalConfig(ModCommonOptions.class, config -> config.allowPlayersToChangeFlightSpeed = v);
@@ -155,18 +188,22 @@ public class ConfigurationScreen {
                                                                 .name(Component.translatable("survivalfly.options.friendly_flight"))
                                                                 .description(
                                                                         OptionDescription.of(
-                                                                                optionTooltip(Component.translatable("survivalfly.options.friendly_flight.description"), canModifyOnServer)
+                                                                                optionTooltip(
+                                                                                        Component.translatable("survivalfly.options.friendly_flight.description"),
+                                                                                        valueModifiable,
+                                                                                        shouldModifyOnServer
+                                                                                )
                                                                         )
                                                                 )
-                                                                .available(canModifyOnServer)
+                                                                .available(valueModifiable)
                                                                 .binding(FriendlyFlight.OFF, () -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         return serverConfig.friendlyFlight;
                                                                     } else {
                                                                         return common().friendlyFlight;
                                                                     }
                                                                 }, v -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         updateServerConfig(serverConfig, server -> server.friendlyFlight = v);
                                                                     } else {
                                                                         Balm.config().updateLocalConfig(ModCommonOptions.class, config -> config.friendlyFlight = v);
@@ -182,18 +219,22 @@ public class ConfigurationScreen {
                                                                 .name(Component.translatable("survivalfly.options.elytra_flight"))
                                                                 .description(
                                                                         OptionDescription.of(
-                                                                                optionTooltip(Component.translatable("survivalfly.options.elytra_flight.description"), canModifyOnServer)
+                                                                                optionTooltip(
+                                                                                        Component.translatable("survivalfly.options.elytra_flight.description"),
+                                                                                        valueModifiable,
+                                                                                        shouldModifyOnServer
+                                                                                )
                                                                         )
                                                                 )
-                                                                .available(canModifyOnServer)
+                                                                .available(valueModifiable)
                                                                 .binding(false, () -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         return serverConfig.elytraFlight;
                                                                     } else {
                                                                         return common().elytraFlight;
                                                                     }
                                                                 }, v -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         updateServerConfig(serverConfig, server -> server.elytraFlight = v);
                                                                     } else {
                                                                         Balm.config().updateLocalConfig(ModCommonOptions.class, config -> config.elytraFlight = v);
@@ -207,18 +248,22 @@ public class ConfigurationScreen {
                                                                 .name(Component.translatable("survivalfly.options.flight_exhaustion"))
                                                                 .description(
                                                                         OptionDescription.of(
-                                                                                optionTooltip(Component.translatable("survivalfly.options.flight_exhaustion.description"), canModifyOnServer)
+                                                                                optionTooltip(
+                                                                                        Component.translatable("survivalfly.options.flight_exhaustion.description"),
+                                                                                        valueModifiable,
+                                                                                        shouldModifyOnServer
+                                                                                )
                                                                         )
                                                                 )
-                                                                .available(canModifyOnServer)
+                                                                .available(valueModifiable)
                                                                 .binding(false, () -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         return serverConfig.flightExhaustion;
                                                                     } else {
                                                                         return common().flightExhaustion;
                                                                     }
                                                                 }, v -> {
-                                                                    if (onServer) {
+                                                                    if (hasPermissionOnServer) {
                                                                         updateServerConfig(serverConfig, server -> server.flightExhaustion = v);
                                                                     } else {
                                                                         Balm.config().updateLocalConfig(ModCommonOptions.class, config -> config.flightExhaustion = v);
@@ -259,12 +304,14 @@ public class ConfigurationScreen {
     /**
      * @return an option tooltip, if the player has permission to modify it.
      */
-    private static Component optionTooltip(Component tooltip, boolean canModifyOnServer) {
-        if (!canModifyOnServer) {
+    private static Component optionTooltip(Component tooltip, boolean valueModifiable, boolean shouldModifyOnServer) {
+        if (!valueModifiable) {
             return Component.translatable("survivalfly.options.no_permission.tooltip");
         }
 
-        return Component.translatable(isOnServer() ? "survivalfly.server_option" : "survivalfly.client_option")
+        return Component.translatable(shouldModifyOnServer
+                        ? "survivalfly.server_option"
+                        : "survivalfly.client_option")
                 .copy().append(tooltip);
     }
 }

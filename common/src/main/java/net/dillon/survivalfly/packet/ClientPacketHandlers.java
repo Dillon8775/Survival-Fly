@@ -1,9 +1,11 @@
 package net.dillon.survivalfly.packet;
 
+import net.dillon.survivalfly.platform.SurvivalFlyPlatforms;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 
+import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.survivalfly.option.OptionInstances.client;
 import static net.dillon.survivalfly.option.OptionInstances.updateCommon;
 
@@ -11,6 +13,18 @@ import static net.dillon.survivalfly.option.OptionInstances.updateCommon;
  * Handles client-side packet related things.
  */
 public class ClientPacketHandlers {
+
+    /**
+     * @return if the client can fetch a server config.
+     */
+    public static boolean canFetchServerConfig() {
+        LocalPlayer player = getLocalPlayer();
+        if (player == null) {
+            return false;
+        }
+
+        return SurvivalFlyPlatforms.getClientPlatform().canSendPacket(player);
+    }
 
     /**
      * Safely disconnects a player from a server if safe mode is on, and the mod is not installed server-side.

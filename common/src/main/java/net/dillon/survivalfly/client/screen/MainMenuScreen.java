@@ -29,6 +29,7 @@ import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText
 import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFooter;
 import static net.dillon.survivalfly.helper.ModConstants.MOD_INFO;
 import static net.dillon.survivalfly.option.OptionInstances.common;
+import static net.dillon.survivalfly.packet.ClientPacketHandlers.canFetchServerConfig;
 
 @Dill(env = DillEnv.CLIENT)
 public class MainMenuScreen extends DillonLibScreen {
@@ -40,11 +41,11 @@ public class MainMenuScreen extends DillonLibScreen {
     @Override
     public void widgets() {
         AbstractWidget configure = Button.builder(Component.translatable("survivalfly.menu.configure"), button -> {
-                    if (isOnServer()) {
+                    if (isOnServer() && canFetchServerConfig()) {
                         Balm.networking().sendToServer(new RequestServerOptionsC2SPacket());
                     } else {
                         ClientTasks.tryOpenYaclScreen(
-                                () -> ConfigurationScreen.configScreen(common(), true).generateScreen(this),
+                                () -> ConfigurationScreen.configScreen(common(), false).generateScreen(this),
                                 Component.translatable("survivalfly")
                         );
                     }
