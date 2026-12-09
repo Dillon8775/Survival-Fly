@@ -2,8 +2,6 @@ package net.dillon.survivalfly.client.keybind;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.Balm;
-import net.blay09.mods.kuma.api.InputBinding;
-import net.blay09.mods.kuma.api.KeyModifiers;
 import net.blay09.mods.kuma.api.Kuma;
 import net.blay09.mods.kuma.api.ManagedKeyMapping;
 import net.dillon.dillonlib.annotation.Dill;
@@ -11,7 +9,10 @@ import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.factory.ClientFactories;
 import net.dillon.survivalfly.client.screen.MainMenuScreen;
 import net.dillon.survivalfly.packet.serverbound.UpdateFlightSpeedC2SPacket;
+import net.dillon.survivalfly.platform.SurvivalFlyPlatforms;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.survivalfly.helper.ModConstants.DEFAULT_FLIGHT_SPEED;
@@ -32,10 +33,6 @@ public class ModKeyMappings {
 
     public static final ManagedKeyMapping OPEN_SURVIVAL_FLY_MAIN_MENU = Kuma.createKeyMapping(survivalFlyIdentifier("open_survival_fly_main_menu"))
             .overrideCategory(SURVIVAL_FLY_KEY_CATEGORY)
-            .withDefault(new InputBinding(
-                    InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_S),
-                    KeyModifiers.none().addCustomModifier(InputConstants.KEY_TAB)
-            ))
             .handleWorldInput(event -> {
                 openScreen(new MainMenuScreen(null));
                 return true;
@@ -49,7 +46,11 @@ public class ModKeyMappings {
             InputConstants.KEY_B,
             player -> {
                 if (player != null && player.getAbilities().mayfly) {
-                    Balm.networking().sendToServer(new UpdateFlightSpeedC2SPacket(DEFAULT_FLIGHT_SPEED, true));
+                    if (!SurvivalFlyPlatforms.getClientPlatform().canSendPacket(player)) {
+                        player.sendSystemMessage(Component.translatable("survivalfly.reset_flight_speed.failed").withStyle(ChatFormatting.RED));
+                    } else {
+                        Balm.networking().sendToServer(new UpdateFlightSpeedC2SPacket(DEFAULT_FLIGHT_SPEED, true));
+                    }
                 }
             }
     );
