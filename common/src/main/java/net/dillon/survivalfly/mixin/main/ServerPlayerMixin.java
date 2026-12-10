@@ -1,8 +1,8 @@
 package net.dillon.survivalfly.mixin.main;
 
 import com.mojang.authlib.GameProfile;
+import net.dillon.survivalfly.helper.ModTexts;
 import net.dillon.survivalfly.permission.PermissionUtil;
-import net.dillon.survivalfly.util.ModTexts;
 import net.dillon.survivalfly.util.PlayerAbilitiesExtensionImpl;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

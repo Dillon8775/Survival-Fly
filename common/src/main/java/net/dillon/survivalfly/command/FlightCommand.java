@@ -19,7 +19,7 @@ import java.util.List;
 
 import static net.dillon.survivalfly.helper.ModHelper.hasElytra;
 import static net.dillon.survivalfly.helper.ModHelper.isFlyingAllowed;
-import static net.dillon.survivalfly.util.ModTexts.*;
+import static net.dillon.survivalfly.helper.ModTexts.*;
 
 /**
  * The functionality for the {@code /flight} command.

@@ -1,4 +1,4 @@
-package net.dillon.survivalfly.util;
+package net.dillon.survivalfly.helper;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

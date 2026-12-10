@@ -17,7 +17,7 @@ public class ModConstants {
             Component.translatable("survivalfly")
     );
     public static final Logger LOGGER = LoggerFactory.getLogger("Survival Fly");
-    public static final Identifier LOGO = Identifier.fromNamespaceAndPath("survivalfly", "survivalfly");
+    public static final Identifier LOGO = ModHelper.survivalFlyIdentifier("logo");
 
     public static final float DEFAULT_FLIGHT_SPEED = 0.05F;
     public static final int DEFAULT_DAMAGE_TIME_TICKS = 400;

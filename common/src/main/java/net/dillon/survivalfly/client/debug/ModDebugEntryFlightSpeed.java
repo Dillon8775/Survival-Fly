@@ -23,7 +23,7 @@ public class ModDebugEntryFlightSpeed extends ModDebugEntry {
     public void display(DebugScreenDisplayer lines, @Nullable Level serverOrClientLevel, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk) {
         Minecraft minecraft = getMinecraft();
         LocalPlayer player = minecraft.player;
-        if (serverOrClientLevel == null || player == null) {
+        if (serverOrClientLevel == null || player == null || !player.getAbilities().mayfly) {
             return;
         }
 

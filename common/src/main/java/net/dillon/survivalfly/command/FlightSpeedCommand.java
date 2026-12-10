@@ -16,9 +16,9 @@ import java.util.List;
 
 import static net.dillon.survivalfly.helper.ModConstants.DEFAULT_FLIGHT_SPEED;
 import static net.dillon.survivalfly.helper.ModHelper.*;
+import static net.dillon.survivalfly.helper.ModTexts.getPlayerName;
 import static net.dillon.survivalfly.option.OptionInstances.common;
 import static net.dillon.survivalfly.option.OptionInstances.updateCommon;
-import static net.dillon.survivalfly.util.ModTexts.getPlayerName;
 
 public class FlightSpeedCommand {
     private static final String SPEED_ARGUMENT_NAME = "speed (as percentage)";

@@ -7,10 +7,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
+import static net.dillon.survivalfly.helper.ModTexts.DISABLED_UPPERCASE;
+import static net.dillon.survivalfly.helper.ModTexts.ENABLED_UPPERCASE;
 import static net.dillon.survivalfly.option.OptionInstances.common;
 import static net.dillon.survivalfly.option.OptionInstances.updateCommon;
-import static net.dillon.survivalfly.util.ModTexts.DISABLED_UPPERCASE;
-import static net.dillon.survivalfly.util.ModTexts.ENABLED_UPPERCASE;
 
 /**
  * The functionality for the {@code /elytraflight} command.

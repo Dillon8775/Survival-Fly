@@ -12,7 +12,7 @@ import net.minecraft.world.level.GameType;
 
 import static net.dillon.survivalfly.helper.ModHelper.hasElytra;
 import static net.dillon.survivalfly.helper.ModHelper.isFlyingAllowed;
-import static net.dillon.survivalfly.util.ModTexts.*;
+import static net.dillon.survivalfly.helper.ModTexts.*;
 
 /**
  * A command to check the status of your flight ability.

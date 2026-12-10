@@ -1,7 +1,6 @@
 package net.dillon.survivalfly.helper;
 
 import com.mojang.brigadier.context.CommandContext;
-import net.dillon.survivalfly.util.ModTexts;
 import net.dillon.survivalfly.util.PlayerAbilitiesExtensionImpl;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
