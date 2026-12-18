@@ -22,6 +22,11 @@ public class PermissionUtil {
      */
     public static boolean hasPermission(ServerPlayer player, String node, boolean fallback) {
         if (DillonLibModReferences.isModLoaded(ModReferences.LUCKPERMS)) {
+            // Always return true for operators
+            if (LuckPermsPermissions.luckPermsPermission(player, Nodes.OPERATOR.getNode(), fallback)) {
+                return true;
+            }
+
             return LuckPermsPermissions.luckPermsPermission(player, node, fallback);
         }
         return fallback;
@@ -40,10 +45,6 @@ public class PermissionUtil {
      * @return if the player has permission to execute a command, with the default fallback.
      */
     public static boolean hasPermissionDefaultFallback(CommandSourceStack source, ServerPlayer player, Nodes node) {
-        if (!modEnabled()) {
-            return false;
-        }
-
         return hasPermissionToExecute(player, node, hasCurrentPermissionId(source));
     }
 
@@ -61,11 +62,7 @@ public class PermissionUtil {
     /**
      * @return if the user has the permissions to execute a command.
      */
-    private static boolean hasPermissionToExecute(ServerPlayer player, Nodes node, boolean fallback) {
-        if (!modEnabled()) {
-            return false;
-        }
-
+    public static boolean hasPermissionToExecute(ServerPlayer player, Nodes node, boolean fallback) {
         if (player == null) {
             return fallback;
         }

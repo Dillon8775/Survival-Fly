@@ -50,7 +50,7 @@ Attempting to use this mod on a server that <b>explicitly does not allow flying<
         <h2>🪽 Fly in Survival Mode</h2>
     </summary>
     <ul>
-        <li><h3>Use <i>/flight</i> to toggle flight in survival mode!</li></h3>
+        <li><h3>Use <i>/flight</i> to toggle flight in survival mode!</h3></li>
         <li>In newer versions, you can also press <b>CTRL + ALT + F</b> to toggle flight!</li>
         <br>
         <li><b>Command Usages:</b> <code>/flight</code>, <code>/flight <i>enable/disable 'target(s)'</i></code></li>
@@ -232,6 +232,7 @@ Note: Permission level "Regular" means that players can only use Survival Fly co
     <ul>
         <li><b>survivalfly.flight</b> - Allows <i>/flight</i> and <i>/flightstatus</i>.</li>
         <li><b>survivalfly.flight_speed</b> - Allows <i>/flightspeed</i>.</li>
+        <li><b>survivalfly.operator</b> - Gives the player permission to use all Survival FLy commands and change server settings.</li>
     </ul>
     Note: LuckPerms is optional! Meaning, if you don't want to use LuckPerms:
     <ol>

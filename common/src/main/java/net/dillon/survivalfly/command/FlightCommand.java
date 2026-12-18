@@ -117,6 +117,10 @@ public class FlightCommand {
      * @return if the player has permission to execute the flight command.
      */
     protected static boolean hasPermission(CommandSourceStack source, boolean otherPlayers) {
+        if (PermissionUtil.hasPermissionDefaultFallbackOrCommandSource(source, source.getPlayer(), Nodes.OPERATOR)) {
+            return true;
+        }
+
         return otherPlayers
                 ? PermissionUtil.hasAdminPermissionsOrCommandSource(source)
                 : PermissionUtil.hasPermissionDefaultFallbackOrCommandSource(source, source.getPlayer(), Nodes.FLIGHT);

@@ -68,8 +68,7 @@ public class ServerPacketHandlers {
                 player,
                 ReceiveServerOptionsS2CPacket.from(
                         serverOptions,
-                        Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)
-                                .test(player.createCommandSourceStack())
+                        hasPermissionToModifyServerConfig(player)
                 )
         );
 
@@ -84,8 +83,7 @@ public class ServerPacketHandlers {
 
         String playerName = player.getDisplayName().getString();
 
-        if (!Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)
-                .test(player.createCommandSourceStack())) {
+        if (!hasPermissionToModifyServerConfig(player)) {
             ModConstants.LOGGER.info("{} attempted to modify server config, but doesn't have permissions.", playerName);
             return;
         }
@@ -104,5 +102,13 @@ public class ServerPacketHandlers {
         );
 
         ModConstants.LOGGER.info("{} modified server option", playerName);
+    }
+
+    /**
+     * @return if the player has valid permissions to modify the server's config.
+     */
+    private static boolean hasPermissionToModifyServerConfig(ServerPlayer player) {
+        return Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)
+                .test(player.createCommandSourceStack()) || PermissionUtil.hasPermissionToExecute(player, Nodes.OPERATOR, false);
     }
 }

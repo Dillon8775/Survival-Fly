@@ -6,6 +6,7 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
+import static net.dillon.dillonlib.task.ClientTasks.isSingleplayer;
 import static net.dillon.survivalfly.option.OptionInstances.client;
 import static net.dillon.survivalfly.option.OptionInstances.updateCommon;
 
@@ -18,6 +19,10 @@ public class ClientPacketHandlers {
      * @return if the client can fetch a server config.
      */
     public static boolean canFetchServerConfig() {
+        if (isSingleplayer()) {
+            return false;
+        }
+
         LocalPlayer player = getLocalPlayer();
         if (player == null) {
             return false;

@@ -4,6 +4,7 @@ package net.dillon.survivalfly.permission;
  * All permission nodes for survival fly.
  */
 public enum Nodes {
+    OPERATOR("survivalfly.operator"),
     FLIGHT("survivalfly.flight"),
     FLIGHT_SPEED("survivalfly.flight_speed");
 
