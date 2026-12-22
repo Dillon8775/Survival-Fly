@@ -47,23 +47,31 @@ public class MouseHandlerMixin {
     }
 
     /**
-     * Tells the player their flight speed and caches the current flight speed, so that when the player changes their gamemode, their flight speed is not reset.
+     * Tells the player their flight speed by sending a packet to the server and updating it (non-spectator mode only).
      */
     @Inject(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Abilities;setFlyingSpeed(F)V", shift = At.Shift.BEFORE), locals = LocalCapture.CAPTURE_FAILEXCEPTION, cancellable = true)
     private void updateFlightSpeed(long handle, double xoffset, double yoffset, CallbackInfo ci, boolean discreteScroll, double scrollSensitivity, double scaledXOffset, double scaledYOffset, Vector2i wheelXY, int wheel, float speed) {
         LocalPlayer player = getLocalPlayer();
-        if (player == null || !modEnabled()) {
+        if (player == null || !modEnabled() || player.gameMode() == GameType.SPECTATOR) {
             return;
         }
 
-        // Always allow spectator
-        if (player.gameMode() == GameType.SPECTATOR) {
-            sendUpdateFlightMessage(player, false);
+        // Update not on spectator
+        Balm.networking().sendToServer(new UpdateFlightSpeedC2SPacket(speed, false));
+        ci.cancel();
+    }
+
+    /**
+     * Sends the correct flight speed to spectator players.
+     */
+    @Inject(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Abilities;setFlyingSpeed(F)V", shift = At.Shift.AFTER))
+    private void sendFlightSpeedMessage(long handle, double xoffset, double yoffset, CallbackInfo ci) {
+        LocalPlayer player = getLocalPlayer();
+        if (player == null || !modEnabled() || player.gameMode() != GameType.SPECTATOR) {
+            return;
         }
-        // Otherwise send packet
-        else {
-            Balm.networking().sendToServer(new UpdateFlightSpeedC2SPacket(speed, false));
-            ci.cancel();
-        }
+
+        // Send update flight speed message for spectators
+        sendUpdateFlightMessage(player, false);
     }
 }

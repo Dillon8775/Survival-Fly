@@ -1,7 +1,4 @@
-# Version 1.4.3 | Minecraft 26.4.x
-### Requires [DillonLib](https://modrinth.com/mod/dillon-lib) version 1.3.2 or higher.
+# Version 1.4.4 | Minecraft 26.4.x
 
-## Changes
-- Added a "survivalfly.operator" node, which will give the player permissions to use all Survival Fly commands and change server settings, without actually making them a server operator.
-- Fix issue where if in a single player world, opening the Survival Fly config screens says "Server Config" (when it should be singleplayer).
-- Fixed issue where mod does not display an update if available on menu button.
+## Bugs Fixed
+- [Bug #19](https://github.com/Dillon8775/Survival-Fly/issues/19): Flight speed debug entry is inaccurate when in spectator mode.
