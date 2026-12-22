@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
+import static net.dillon.survivalfly.helper.ModConstants.MOD_INFO;
 
 /**
  * The client entrypoint for Survival Fly.
@@ -31,6 +32,7 @@ public class ClientMain {
                         (button) -> openScreen(new MainMenuScreen(getScreen()))
                 )
                 .message(Component.translatable("survivalfly.title"))
+                .updateSupplier(MOD_INFO::hasUpdate)
                 .build();
     }
 }
