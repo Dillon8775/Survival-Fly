@@ -2,8 +2,8 @@ package net.dillon.survivalfly.client.screen;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.GridBuilder;
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.survivalfly.helper.ModConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

@@ -4,7 +4,7 @@ import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.component.button.UpdatableSpriteButton;
 import net.dillon.survivalfly.client.screen.MainMenuScreen;
 import net.dillon.survivalfly.helper.ModConstants;
 import net.dillon.survivalfly.option.ModClientOptions;
@@ -30,7 +30,7 @@ public class ClientMain {
                         ModConstants.LOGO,
                         (button) -> openScreen(new MainMenuScreen(getScreen()))
                 )
-                .tooltip(Component.translatable("survivalfly.title"))
+                .message(Component.translatable("survivalfly.title"))
                 .build();
     }
 }

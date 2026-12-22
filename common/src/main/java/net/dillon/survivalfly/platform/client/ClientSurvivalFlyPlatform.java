@@ -1,6 +1,6 @@
 package net.dillon.survivalfly.platform.client;
 
-import net.dillon.dillonlib.client.component.PlatformMenuButton;
+import net.dillon.dillonlib.client.component.button.PlatformMenuButton;
 import net.dillon.dillonlib.platform.client.ClientModPlatform;
 import net.dillon.survivalfly.client.debug.ModDebugEntryFlightSpeed;
 import net.dillon.survivalfly.client.debug.ModDebugScreenEntries;
